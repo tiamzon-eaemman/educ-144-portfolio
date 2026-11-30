@@ -1,0 +1,79 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/400-italic.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import { portfolio } from '../data/portfolio';
+import { sections } from '../data/nav';
+import { href, isDev } from '../lib/site';
+import { runChecks } from '../lib/checks';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  title: string;
+  current?: string;
+  crumbs?: Crumb[];
+  /** Show "Back to TAP" link; pass an anchor id to return to an exact row. */
+  backToTap?: boolean | string;
+  description?: string;
+}
+const { title, current, crumbs, backToTap, description } = Astro.props;
+const issues = runChecks();
+const isDraft = issues.length > 0;
+const tapHref = typeof backToTap === 'string' ? href(`tap/#${backToTap}`) : href('tap/');
+const showName = portfolio.showStudentName && portfolio.studentName;
+const footerKeys = ['home', 'tap', 'quizzes', 'assignments', 'exit-tickets', 'performance', 'tos', 'mock-exam', 'appendix', 'ai-use'];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {portfolio.title}</title>
+    {description && <meta name="description" content={description} />}
+    {isDraft && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {isDraft && (
+      <div class="draft-banner" role="status">
+        <strong>Draft:</strong> this portfolio still has content marked “Pending” and is not ready to submit.
+        {isDev && <> <a href={href('checks/')}>Open the content checklist ({issues.length} items) →</a></>}
+      </div>
+    )}
+    <Header current={current} />
+    <main id="main" tabindex="-1" class="fade-in">
+      {crumbs && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {backToTap && <a class="back-tap" href={tapHref}><Icon name="back" /> Back to Term Assessment Plan</a>}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <p class="f-title">Assessment Portfolio</p>
+      <nav aria-label="Footer">
+        <ul>{footerKeys.map((k) => <li><a href={href(sections[k].path)}>{sections[k].label}</a></li>)}</ul>
+      </nav>
+      <small>
+        {showName ? <>{portfolio.studentName} · </> : null}
+        {portfolio.course ?? 'Course pending'} · {portfolio.schoolYear ?? 'School year pending'} · Policy basis: DO 015 &amp; DO 009, s. 2026
+      </small>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Writing from '../components/Writing.astro';
+import Val from '../components/Val.astro';
+import PageHead from '../components/PageHead.astro';
+import { appendix, appendixAnchor } from '../data/appendix';
+import { entryById } from '../data/entries';
+import { tapRows, tapAnchor } from '../data/tap';
+import { href, idHref, fileHref } from '../lib/site';
+
+const objectivesFor = (entryIds: string[]) =>
+  [...new Set(tapRows.filter((r) => [...r.formativeEntryIds, ...r.summativeEntryIds].some((id) => entryIds.includes(id))).map((r) => r.objectiveId))];
+---
+<PortfolioLayout title="Appendix" current="appendix" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'Appendix' }]}>
+  <PageHead eyebrow="Evidence" title="Appendix:" accent="complete outputs" lead="Every complete output, with the same IDs used in the TAP and entry pages. Student personal information and unapproved comments have been removed from the public files." />
+  <div class="table-wrap">
+    <table>
+      <caption>Index of complete outputs</caption>
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Portfolio entry</th><th scope="col">TAP objectives</th><th scope="col">Version</th><th scope="col">File</th></tr>
+      </thead>
+      <tbody>
+        {appendix.map((a) => (
+          <tr id={appendixAnchor(a.id)}>
+            <th scope="row">{a.id}</th>
+            <td>{a.title}{a.placeholder && <> <span class="badge badge-ph">Placeholder</span></>}</td>
+            <td>{a.type}</td>
+            <td>{a.entryIds.map((id) => <div><a href={idHref(id)}>{id}{entryById(id) ? `: ${entryById(id)!.title}` : ''}</a></div>)}</td>
+            <td>{objectivesFor(a.entryIds).map((o) => <div><a href={href(`tap/#${tapAnchor(o)}`)}>{o}</a></div>)}</td>
+            <td><Val v={a.version} label="version" /></td>
+            <td>{a.path ? <><a href={fileHref(a.path)}>View</a> · <a href={fileHref(a.path)} download>Download</a></> : <span class="pending">File pending</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="reflection">Reflection on the appendix</h2>
+  <Writing k="reflections/appendix" label="appendix reflection" prompts={[
+    'What these complete outputs show as evidence, and how they are organized.',
+    'Any versions you revised, and which version is final.',
+  ]} />
+</PortfolioLayout>

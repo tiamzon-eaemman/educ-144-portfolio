@@ -1,0 +1,24 @@
+---
+/**
+ * Renders student-authored Markdown from src/writing/<key>.md.
+ * If missing, shows a clearly marked draft placeholder with authoring prompts — never invented prose.
+ */
+import { getWriting } from '../lib/writing';
+interface Props { k: string; label: string; prompts?: string[] }
+const { k, label, prompts = [] } = Astro.props;
+const mod = getWriting(k);
+const Content = mod?.Content;
+---
+{Content ? (
+  <div class="prose"><Content /></div>
+) : (
+  <div class="pending-block" role="note">
+    <p><strong>Draft placeholder — {label}.</strong> Add your own text in <code>src/writing/{k}.md</code>.</p>
+    {prompts.length > 0 && (
+      <>
+        <p>Prompts to guide your writing:</p>
+        <ul>{prompts.map((p) => <li>{p}</li>)}</ul>
+      </>
+    )}
+  </div>
+)}

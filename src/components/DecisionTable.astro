@@ -1,0 +1,26 @@
+---
+import type { DecisionRow } from '../data/types';
+interface Props { rows: DecisionRow[] | null | undefined; id: string }
+const { rows, id } = Astro.props;
+---
+{rows && rows.length ? (
+  <div class="table-wrap">
+    <table>
+      <caption>{id}: what I will do with the results</caption>
+      <thead><tr><th scope="col">Evidence from learner responses</th><th scope="col">Instructional action</th><th scope="col">Next step</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><td set:html={r.evidence} /><th scope="row">{r.action}</th><td set:html={r.next} /></tr>)}
+      </tbody>
+    </table>
+  </div>
+) : (
+  <div class="pending-block">
+    <p><strong>Draft placeholder: decision table for this ticket.</strong> Add rows to <code>decisions</code> in <code>src/data/entries.ts</code>, written for this ticket’s actual items:</p>
+    <ul>
+      <li><strong>Reteach:</strong> which response pattern shows a shared misconception, and what you would reteach.</li>
+      <li><strong>Regroup:</strong> which pattern shows mixed mastery, and what small-group support you would give.</li>
+      <li><strong>Move on:</strong> what counts as adequate mastery, and what comes next.</li>
+    </ul>
+    <p>Only use thresholds you have approved. If the ticket hasn’t been given to learners yet, write the actions as a plan (“I would…”).</p>
+  </div>
+)}

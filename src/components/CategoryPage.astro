@@ -1,0 +1,38 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import EntryCard from './EntryCard.astro';
+import PageHead from './PageHead.astro';
+import { entriesOfType } from '../data/entries';
+import type { EntryType } from '../data/types';
+import { href } from '../lib/site';
+interface Props { title: string; accent?: string; current: string; types: EntryType[]; intro: string; eyebrow: string }
+const { title, accent, current, types, intro, eyebrow } = Astro.props;
+const list = entriesOfType(...types);
+const formative = list.filter((e) => e.status === 'formative');
+const summative = list.filter((e) => e.status === 'summative');
+const crumb = accent ? `${title} ${accent}` : title;
+---
+<PortfolioLayout title={crumb} current={current} backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: crumb }]}>
+  <PageHead eyebrow={eyebrow} title={title} accent={accent} lead={intro}>
+    <div class="stat-row">
+      <span class="chip"><b>{list.length}</b> {list.length === 1 ? 'entry' : 'entries'}</span>
+      {summative.length > 0 && <span class="chip"><b>{summative.length}</b> summative</span>}
+      {formative.length > 0 && <span class="chip"><b>{formative.length}</b> ungraded</span>}
+    </div>
+  </PageHead>
+  <slot />
+  {summative.length > 0 && (
+    <>
+      <h2 id="summative">Summative <span class="accent">(graded)</span></h2>
+      <div class="cards">{summative.map((e) => <EntryCard entry={e} />)}</div>
+    </>
+  )}
+  {formative.length > 0 && (
+    <>
+      <h2 id="formative">Formative <span class="accent">(Ungraded)</span></h2>
+      <p class="note">Practice and learning checks. Not counted in grades (DO 015, s. 2026, Encl. ¶15, p. 5).</p>
+      <div class="cards">{formative.map((e) => <EntryCard entry={e} />)}</div>
+    </>
+  )}
+  {list.length === 0 && <p class="pending-block">No entries yet. Add them in <code>src/data/entries.ts</code>.</p>}
+</PortfolioLayout>

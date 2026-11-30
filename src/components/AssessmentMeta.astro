@@ -1,0 +1,24 @@
+---
+import type { Entry } from '../data/types';
+import { objectiveById, competencyById } from '../data/tap';
+import { componentNames } from '../data/policy';
+import { typeLabel } from '../data/entries';
+import Val from './Val.astro';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const comps = [...new Set(e.objectiveIds.map((id) => objectiveById(id)?.competencyId).filter(Boolean))].map((cid) => competencyById(cid!));
+---
+<dl class="meta-grid">
+  <div><dt>Type</dt><dd>{typeLabel[e.type]}</dd></div>
+  <div><dt>Competency</dt><dd>
+    {comps.map((c, i) => <>{i > 0 && '; '}<Val v={c?.code ? `${c.code}${c.text ? ' — ' + c.text : ''}` : null} label={`${c?.id} code & wording`} /></>)}
+  </dd></div>
+  <div><dt>Week</dt><dd><Val v={e.week} label="week" /></dd></div>
+  <div><dt>Cognitive level(s)</dt><dd><Val v={e.cognitiveLevels} label="cognitive level" /></dd></div>
+  <div><dt>Role</dt><dd>
+    {e.status === 'formative'
+      ? <span class="badge badge-ungraded">Formative · Ungraded</span>
+      : <>Summative · {e.route ? <span class={`badge badge-${e.route}`}>{e.route}: {componentNames[e.route]}</span> : <span class="pending">Pending: route</span>}</>}
+  </dd></div>
+  {e.type === 'exit-ticket' && <div><dt>Estimated time</dt><dd><Val v={e.estimatedTime ?? null} label="time" /></dd></div>}
+</dl>

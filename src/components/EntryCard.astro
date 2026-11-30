@@ -1,0 +1,31 @@
+---
+import type { Entry } from '../data/types';
+import { objectiveById } from '../data/tap';
+import { typeLabel } from '../data/entries';
+import { idHref } from '../lib/site';
+import Val from './Val.astro';
+import Icon from './Icon.astro';
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const look: Record<string, { tone: string; icon: string }> = {
+  quiz: { tone: 'terracotta', icon: 'quiz' },
+  assignment: { tone: 'sage', icon: 'pencil' },
+  exercise: { tone: 'earth', icon: 'layers' },
+  'exit-ticket': { tone: 'earth', icon: 'ticket' },
+  performance: { tone: 'sage', icon: 'target' },
+};
+const l = look[e.type];
+---
+<article class:list={['card', 'lift', l.tone]}>
+  <span class="ico"><Icon name={l.icon} /></span>
+  <div class="card-id">{e.id} · {typeLabel[e.type]}</div>
+  <h3><a href={idHref(e.id)}>{e.title}</a></h3>
+  <div class="badges">
+    {e.status === 'formative'
+      ? <span class="badge badge-ungraded">Formative · Ungraded</span>
+      : e.route ? <span class={`badge badge-${e.route}`}>Summative · {e.route}</span> : <span class="pending">Pending: route</span>}
+    {e.placeholder && <span class="badge badge-ph">Placeholder</span>}
+  </div>
+  <p>Outcome: {e.objectiveIds.map((id, i) => <>{i > 0 && '; '}<Val v={objectiveById(id)?.text ?? null} label={`${id} wording`} /></>)}</p>
+  <span class="reveal">Open entry <Icon name="arrow" /></span>
+</article>

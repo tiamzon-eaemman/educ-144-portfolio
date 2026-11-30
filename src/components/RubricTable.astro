@@ -1,0 +1,48 @@
+---
+import type { Rubric } from '../data/types';
+interface Props { rubric: Rubric | null | undefined }
+const { rubric: r } = Astro.props;
+const max = r ? Math.max(...r.levels.map((l) => l.points)) : 0;
+const computed = r ? r.criteria.reduce((s, c) => s + max * (c.weight ?? 1), 0) : 0;
+---
+{r ? (
+  <>
+    <div class="table-wrap">
+      <table>
+        <caption>{r.title} — analytic rubric (criteria in rows, performance levels in columns)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Criterion</th>
+            {r.levels.map((l) => <th scope="col">{l.label} <span class="note">({l.points} pt{l.points === 1 ? '' : 's'})</span></th>)}
+            <th scope="col" class="num">Weight</th>
+            <th scope="col" class="num">Max</th>
+          </tr>
+        </thead>
+        <tbody>
+          {r.criteria.map((c) => (
+            <tr>
+              <th scope="row">{c.name}</th>
+              {c.descriptors.map((d) => <td set:html={d} />)}
+              <td class="num">×{c.weight ?? 1}</td>
+              <td class="num">{max * (c.weight ?? 1)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan={r.levels.length + 2}>Maximum total</th>
+            <td class="num"><strong>{computed}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    {r.statedMaximum != null && r.statedMaximum !== computed && (
+      <p class="pending-block">Check: the computed maximum ({computed}) does not match the scoring guide’s stated maximum ({r.statedMaximum}). Confirm before submission; the rubric has not been changed.</p>
+    )}
+    {r.scoringNote && <p class="note" set:html={r.scoringNote} />}
+  </>
+) : (
+  <div class="pending-block">
+    <p><strong>Draft placeholder — analytic rubric.</strong> Add the approved rubric to <code>src/data/entries.ts</code> (<code>rubric</code> field): criteria as rows, performance levels as columns, one observable descriptor per cell, and points per level.</p>
+  </div>
+)}

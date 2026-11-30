@@ -1,0 +1,11 @@
+---
+/** Page title block: eyebrow pill, serif title with an optional gradient accent word, and a lead line. */
+interface Props { eyebrow?: string; title: string; accent?: string; lead?: string; tone?: 'sage' | 'terracotta' }
+const { eyebrow, title, accent, lead, tone = 'sage' } = Astro.props;
+---
+<div class="page-head">
+  {eyebrow && <div class:list={['eyebrow', { terracotta: tone === 'terracotta' }]}>{eyebrow}</div>}
+  <h1>{title}{accent && <> <span class="accent">{accent}</span></>}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>

@@ -1,0 +1,20 @@
+---
+import { appendixById, appendixAnchor } from '../data/appendix';
+import { href, fileHref } from '../lib/site';
+interface Props { id: string; showIndex?: boolean }
+const { id, showIndex = true } = Astro.props;
+const a = appendixById(id);
+---
+{a ? (
+  <span>
+    <strong>{a.id}</strong> — {a.title}{a.version && <> ({a.version})</>}:
+    {a.path ? (
+      <> <a href={fileHref(a.path)}>View<span class="visually-hidden"> {a.title}</span></a> · <a href={fileHref(a.path)} download>Download</a></>
+    ) : (
+      <> <span class="pending">File pending</span></>
+    )}
+    {showIndex && <> · <a href={href(`appendix/#${appendixAnchor(a.id)}`)}>Appendix entry</a></>}
+  </span>
+) : (
+  <span class="pending">Unknown appendix ID {id}</span>
+)}

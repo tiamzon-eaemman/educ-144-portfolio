@@ -1,0 +1,76 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Val from '../components/Val.astro';
+import Writing from '../components/Writing.astro';
+import Reflection from '../components/Reflection.astro';
+import FileLink from '../components/FileLink.astro';
+import PageHead from '../components/PageHead.astro';
+import { tos, tosRowAnchor, itemAnchor } from '../data/tosExam';
+import { objectiveById, tapAnchor } from '../data/tap';
+import { href } from '../lib/site';
+
+const hasDays = tos.rows.some((r) => r.days != null);
+const hasPct = tos.rows.some((r) => r.weightPct != null);
+const colTotals = tos.levels.map((l) => tos.rows.reduce((s, r) => s + (r.items[l]?.length ?? 0), 0));
+const rowTotal = (r: (typeof tos.rows)[number]) => Object.values(r.items).reduce((s, a) => s + a.length, 0);
+const grand = colTotals.reduce((a, b) => a + b, 0);
+---
+<PortfolioLayout title="Table of Specifications" current="tos" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'TOS-01' }]}>
+  <PageHead eyebrow="TOS-01 · Final" title="Table of" accent="Specifications" lead="The final exam blueprint: which objectives the exam samples, at which cognitive levels, and in which item numbers.">
+    <div class="stat-row">
+      <span class="chip">Version <b><Val v={tos.version} label="TOS version" /></b></span>
+      <a class="chip" href={href('mock-exam/')}>Linked exam <b>ME-01 →</b></a>
+    </div>
+  </PageHead>
+
+  {tos.rows.length ? (
+    <div class="table-wrap">
+      <table>
+        <caption>Final TOS as approved. Item numbers link to the matching exam questions; objective IDs link to their TAP rows.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Objective</th>
+            {hasDays && <th scope="col" class="num">Days</th>}
+            {hasPct && <th scope="col" class="num">Weight %</th>}
+            {tos.levels.map((l) => <th scope="col">{l}</th>)}
+            <th scope="col" class="num">Total items</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tos.rows.map((r) => (
+            <tr id={tosRowAnchor(r.objectiveId)}>
+              <th scope="row"><a href={href(`tap/#${tapAnchor(r.objectiveId)}`)}>{r.objectiveId}</a><br /><span style="font-weight:400"><Val v={objectiveById(r.objectiveId)?.text ?? null} label="objective" /></span></th>
+              {hasDays && <td class="num">{r.days ?? ''}</td>}
+              {hasPct && <td class="num">{r.weightPct ?? ''}</td>}
+              {tos.levels.map((l) => <td>{(r.items[l] ?? []).map((n, i) => <>{i > 0 && ', '}<a href={href(`mock-exam/#${itemAnchor(n)}`)}>{n}</a></>)}</td>)}
+              <td class="num">{rowTotal(r)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            {hasDays && <td class="num">{tos.rows.reduce((s, r) => s + (r.days ?? 0), 0)}</td>}
+            {hasPct && <td class="num">{tos.rows.reduce((s, r) => s + (r.weightPct ?? 0), 0)}</td>}
+            {colTotals.map((t) => <td>{t}</td>)}
+            <td class="num"><strong>{grand}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  ) : (
+    <div class="pending-block"><p><strong>Draft placeholder: final TOS.</strong> Copy the approved TOS into <code>src/data/tosExam.ts</code> exactly as written: column headings, objectives, levels, item allocations and item numbers. Upload the original file to <code>public/documents/</code> and set its path in <code>src/data/appendix.ts</code>.</p></div>
+  )}
+
+  <h2 id="explanation">Outcome coverage and cognitive balance</h2>
+  <Writing k="reflections/tos-coverage" label="TOS coverage explanation" prompts={[
+    'Which objectives the exam covers, and why those (instructional time, importance).',
+    'How the items are spread across cognitive levels, and why.',
+    'Which term objectives are assessed through WW or PT instead of the exam.',
+  ]} />
+
+  <Reflection k="reflections/tos-exam" heading="Reflection: TOS and mock exam alignment" />
+
+  <h2 id="output">Complete output</h2>
+  <ul><li><FileLink id={tos.appendixId} /></li></ul>
+</PortfolioLayout>

@@ -1,0 +1,88 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Val from '../components/Val.astro';
+import FileLink from '../components/FileLink.astro';
+import PageHead from '../components/PageHead.astro';
+import { exam, examItems, itemAnchor, tos, tosRowAnchor } from '../data/tosExam';
+import { portfolio } from '../data/portfolio';
+import { href } from '../lib/site';
+
+const items = examItems();
+const tosRowFor = (n: number) => tos.rows.find((r) => Object.values(r.items).some((a) => a.includes(n)));
+const levelFor = (n: number) => {
+  const r = tosRowFor(n);
+  return r ? Object.entries(r.items).find(([, a]) => a.includes(n))?.[0] : undefined;
+};
+---
+<PortfolioLayout title="Mock Exam" current="mock-exam" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'ME-01' }]}>
+  <PageHead eyebrow="ME-01 · Final" tone="terracotta" title="Mock" accent="Exam" lead="The approved final exam. Every item is mapped back to its TOS objective, and the answer key is hidden until you open it.">
+    <div class="stat-row">
+      <span class="chip"><b><Val v={portfolio.subject} label="subject" /></b></span>
+      <span class="chip"><b><Val v={portfolio.gradeLevel} label="grade" /></b></span>
+      <span class="chip">Version <b><Val v={exam.version} label="exam version" /></b></span>
+      <span class="chip"><b>{items.length}</b> items</span>
+      <a class="chip" href={href('tos/')}>Blueprint <b>TOS-01 →</b></a>
+    </div>
+  </PageHead>
+
+  {items.length ? (
+    <>
+      <h2 id="directions">General directions</h2>
+      <div class="prose"><Val v={exam.generalDirections} label="general directions" /></div>
+      {exam.sections.map((s) => (
+        <section aria-labelledby={`sec-${s.id}`}>
+          <h2 id={`sec-${s.id}`}>{s.title}</h2>
+          <p class="prose" set:html={s.directions} />
+          {s.items.map((it) => (
+            <div class="exam-item" id={itemAnchor(it.n)}>
+              <p><strong>{it.n}.</strong> <Fragment set:html={it.stem} /></p>
+              {it.choices && <ol>{it.choices.map((c) => <li set:html={c} />)}</ol>}
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <h2 id="mapping">Item to TOS mapping</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Each exam item mapped to its TOS objective and cognitive level</caption>
+          <thead><tr><th scope="col" class="num">Item</th><th scope="col">TOS objective</th><th scope="col">Cognitive level</th></tr></thead>
+          <tbody>
+            {items.map((it) => {
+              const r = tosRowFor(it.n);
+              return (
+                <tr>
+                  <th scope="row" class="num"><a href={`#${itemAnchor(it.n)}`}>{it.n}</a></th>
+                  <td>{r ? <a href={href(`tos/#${tosRowAnchor(r.objectiveId)}`)}>{r.objectiveId}</a> : <span class="pending">Not in TOS</span>}</td>
+                  <td>{levelFor(it.n) ?? it.level ?? ''}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <details class="key" id="answer-key">
+        <summary>Answer key (for the instructor; hidden by default)</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>ME-01 answer key</caption>
+            <thead><tr><th scope="col" class="num">Item</th><th scope="col">Answer</th></tr></thead>
+            <tbody>{items.map((it) => <tr><th scope="row" class="num">{it.n}</th><td set:html={it.answer} /></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    </>
+  ) : (
+    <div class="pending-block"><p><strong>Draft placeholder: final mock exam.</strong> Copy the approved exam into <code>src/data/tosExam.ts</code>: sections, directions, item numbers, exact wording and choices, plus the answer for each item. Nothing will be reworded. Upload the original exam and answer key to <code>public/documents/</code>.</p></div>
+  )}
+
+  <h2 id="reflection">Reflection</h2>
+  <p>The reflection on how the TOS and mock exam align is on the <a href={href('tos/#reflection')}>TOS page</a>.</p>
+
+  <h2 id="output">Complete output</h2>
+  <ul>
+    <li><FileLink id={exam.appendixId} /></li>
+    <li><FileLink id={exam.keyAppendixId} /></li>
+  </ul>
+</PortfolioLayout>

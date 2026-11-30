@@ -1,0 +1,101 @@
+---
+import { sections, navGroups } from '../data/nav';
+import { href } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { current?: string }
+const { current } = Astro.props;
+const isIn = (keys: string[]) => !!current && keys.includes(current);
+const toneVars: Record<string, string> = {
+  terracotta: '--c: var(--terracotta); --c-soft: var(--terracotta-100)',
+  sage: '--c: var(--sage); --c-soft: var(--sage-100)',
+  earth: '--c: var(--earth-500); --c-soft: var(--earth-200)',
+  charcoal: '--c: var(--charcoal); --c-soft: #e4e5ee',
+};
+---
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href={href()} aria-label="Assessment Portfolio home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-text"><strong>ASSESSMENT</strong><span>Portfolio</span></span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a class="nav-link" href={href()} aria-current={current === 'home' ? 'page' : undefined}>Introduction</a></li>
+        {navGroups.map((g) => (
+          <li class="has-menu">
+            <button class:list={['nav-link', { 'is-active': isIn(g.keys) }]} type="button" aria-expanded="false" aria-haspopup="true">
+              {g.label} <Icon name="chev" class="chev" />
+            </button>
+            <ul class="dropdown">
+              {g.keys.map((k) => {
+                const s = sections[k];
+                return (
+                  <li>
+                    <a href={href(s.path)} aria-current={current === k ? 'page' : undefined} style={toneVars[s.tone]}>
+                      <span class="ico"><Icon name={s.icon} /></span>{s.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+        <li><a class="nav-link" href={href('appendix/')} aria-current={current === 'appendix' ? 'page' : undefined}>Appendix</a></li>
+        <li><a class="nav-link" href={href('ai-use/')} aria-current={current === 'ai-use' ? 'page' : undefined}>AI Use</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href={href('tap/')} aria-current={current === 'tap' ? 'page' : undefined}>Term Assessment Plan</a>
+
+    <button class="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false">
+      <Icon name="menu" /><span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Main (mobile)" data-open="false">
+    <ul>
+      <li><a href={href()} aria-current={current === 'home' ? 'page' : undefined}>Introduction</a></li>
+      {navGroups.map((g) => (
+        <>
+          <li class="group-label" aria-hidden="true">{g.label}</li>
+          {g.keys.map((k) => <li><a href={href(sections[k].path)} aria-current={current === k ? 'page' : undefined}>{sections[k].label}</a></li>)}
+        </>
+      ))}
+      <li class="group-label" aria-hidden="true">More</li>
+      <li><a href={href('appendix/')} aria-current={current === 'appendix' ? 'page' : undefined}>Appendix</a></li>
+      <li><a href={href('ai-use/')} aria-current={current === 'ai-use' ? 'page' : undefined}>AI Use Note & References</a></li>
+    </ul>
+    <a class="btn btn-primary" href={href('tap/')}>Term Assessment Plan</a>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.dataset.open !== 'true';
+    if (menu) menu.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  // Dropdowns: also open on click/Enter (hover & focus handled in CSS); close on Escape
+  document.querySelectorAll<HTMLElement>('.has-menu').forEach((li) => {
+    const btn = li.querySelector('button');
+    btn?.addEventListener('click', () => {
+      const open = li.dataset.open !== 'true';
+      document.querySelectorAll<HTMLElement>('.has-menu').forEach((o) => { o.dataset.open = 'false'; o.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
+      li.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { li.dataset.open = 'false'; li.dataset.closed = 'true'; btn?.setAttribute('aria-expanded', 'false'); btn?.focus(); }
+    });
+    const reset = () => { delete li.dataset.closed; };
+    li.addEventListener('mouseleave', reset);
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) reset(); });
+    btn?.addEventListener('click', reset);
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.has-menu')) document.querySelectorAll<HTMLElement>('.has-menu').forEach((o) => { o.dataset.open = 'false'; o.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
+  });
+</script>

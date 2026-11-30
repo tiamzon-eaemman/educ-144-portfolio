@@ -1,0 +1,28 @@
+---
+/**
+ * DEVELOPMENT-ONLY content checklist. getStaticPaths returns nothing in production,
+ * so this page is never included in the built site.
+ */
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { runChecks } from '../lib/checks';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { checks: 'checks' } }] : [];
+}
+const issues = runChecks();
+const areas = [...new Set(issues.map((i) => i.area))];
+const count = (s: string) => issues.filter((i) => i.severity === s).length;
+---
+<PortfolioLayout title="Content checklist (dev only)">
+  <h1>Content checklist</h1>
+  <p class="note">Shown only in <code>npm run dev</code>, never in the production build. {count('error')} errors · {count('gap')} gaps · {count('review')} items to review.</p>
+  {issues.length === 0 && <p>No issues found. Still review the acceptance criteria in the README before submitting.</p>}
+  {areas.map((a) => (
+    <>
+      <h2>{a}</h2>
+      <ul class="issues">
+        {issues.filter((i) => i.area === a).map((i) => <li><span class={`sev sev-${i.severity}`}>{i.severity}</span>{i.message}</li>)}
+      </ul>
+    </>
+  ))}
+</PortfolioLayout>

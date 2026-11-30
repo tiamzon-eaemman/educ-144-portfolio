@@ -1,0 +1,17 @@
+---
+import { objectiveById, competencyById, tapAnchor } from '../data/tap';
+import { href } from '../lib/site';
+import Val from './Val.astro';
+interface Props { objectiveIds: string[] }
+const { objectiveIds } = Astro.props;
+const objs = objectiveIds.map((id) => ({ id, o: objectiveById(id) }));
+---
+<section class="outcome" aria-label="Learning outcome">
+  <div class="label">Learning outcome{objs.length > 1 ? 's' : ''}</div>
+  {objs.map(({ id, o }) => (
+    <p>
+      <Val v={o?.text ?? null} label={`${id} wording`} />
+      <br /><span class="note">{id}{o && <> · competency {(() => { const c = competencyById(o.competencyId); return c?.code ?? c?.id; })()}</>} · <a href={href(`tap/#${tapAnchor(id)}`)}>TAP row</a></span>
+    </p>
+  ))}
+</section>

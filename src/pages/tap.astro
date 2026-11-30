@@ -1,0 +1,147 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Val from '../components/Val.astro';
+import Writing from '../components/Writing.astro';
+import PageHead from '../components/PageHead.astro';
+import { portfolio } from '../data/portfolio';
+import { orderedTap, tapAnchor, tapRows } from '../data/tap';
+import { entryById } from '../data/entries';
+import { tos, tosRowAnchor, itemAnchor } from '../data/tosExam';
+import { componentNames, componentDescriptions, sourceById, DO015_PDF } from '../data/policy';
+import { href, idHref, resolveWeights } from '../lib/site';
+
+const groups = orderedTap();
+const w = resolveWeights();
+const wwCount = new Set(tapRows.filter((r) => r.route === 'WW').map((r) => r.objectiveId)).size;
+const ptCount = new Set(tapRows.filter((r) => r.route === 'PT').map((r) => r.objectiveId)).size;
+const exCount = new Set(tapRows.filter((r) => r.route === 'EX').map((r) => r.objectiveId)).size;
+const label = (id: string) => entryById(id)?.title ?? (id === 'TOS-01' ? 'Table of Specifications' : id === 'ME-01' ? 'Mock Exam' : id);
+const tosItems = (objId: string) => {
+  const r = tos.rows.find((t) => t.objectiveId === objId);
+  return r ? Object.values(r.items).flat().sort((a, b) => a - b) : [];
+};
+const formula = sourceById('do015-p5');
+---
+<PortfolioLayout title="Term Assessment Plan" current="tap" crumbs={[{ label: 'Home', href: href() }, { label: 'Term Assessment Plan' }]}>
+  <PageHead eyebrow="Table of contents" title="Term Assessment" accent="Plan" lead="The map of the whole term. Each objective is listed in teaching order with its ungraded formative check, its summative route and the rule behind it, and a direct link to the evidence." />
+
+  <dl class="meta-grid">
+    <div><dt>Learning area / subject</dt><dd><Val v={portfolio.subject} label="subject" /></dd></div>
+    <div><dt>Grade level</dt><dd><Val v={portfolio.gradeLevel} label="grade" /></dd></div>
+    <div><dt>Key stage</dt><dd><Val v={portfolio.keyStage} label="key stage" /></dd></div>
+    <div><dt>School year</dt><dd><Val v={portfolio.schoolYear} label="school year" /></dd></div>
+    <div><dt>Term (three-term calendar)</dt><dd><Val v={portfolio.term} label="term" /></dd></div>
+    <div><dt>Dates / weeks</dt><dd><Val v={portfolio.termDates} label="term dates" /></dd></div>
+  </dl>
+
+  <h2 id="weights">Summative component weights</h2>
+  {w ? (
+    <>
+      <div class="weights" role="list">
+        {(['WW', 'PT', 'EX'] as const).map((c) => (
+          <div class={`weight ${c}`} role="listitem"><strong>{w.row[c] == null ? 'None' : `${w.row[c]}%`}</strong><span>{c}: {componentNames[c]}</span></div>
+        ))}
+        <div class="weight total" role="listitem"><strong>{w.total}%</strong><span>Total</span></div>
+      </div>
+      <p class="cite">Source: <a href={DO015_PDF}>DO 015, s. 2026</a>, {w.table}, group “{w.row.group}”.</p>
+    </>
+  ) : (
+    <p class="pending-block">Pending: the WW / PT / EX weights will appear here once the subject, grade, key stage and the exact DO 015 group label are set in <code>src/data/portfolio.ts</code>. The verified weight tables (DO 015, s. 2026, Tables 9 and 10, Encl. pp. 11–12) are already in <code>src/data/policy.ts</code>.</p>
+  )}
+  <p class="note">Formative assessments do not count toward grades. They “shall be used to monitor learning progress but shall not be used for grade computation” (<a href={formula?.url}>DO 015, s. 2026, Encl. ¶15, p. 5</a>). DepEd’s component weights are different from the point values in this course’s portfolio rubric.</p>
+
+  <h3 id="legend">Legend</h3>
+  <dl class="legend">
+    {(['WW', 'PT', 'EX'] as const).map((c) => <div><dt><span class={`badge badge-${c}`}>{c}</span> {componentNames[c]}</dt><dd>{componentDescriptions[c]} (DO 015, s. 2026, Table 2, Encl. p. 6)</dd></div>)}
+    <div><dt><span class="badge badge-ungraded">Ungraded</span> Formative check</dt><dd>A learning check. It is not counted in the term grade.</dd></div>
+  </dl>
+
+  <h2 id="plan">Competency map</h2>
+  <p class="note">
+    One row per objective, in teaching order. Objectives routed to WW: <strong>{wwCount}</strong> (minimum 2) · PT: <strong>{ptCount}</strong> (minimum 2) · EX: <strong>{exCount}</strong>. Counts are by unique objective.
+  </p>
+  <div class="filters" role="group" aria-label="Filter rows by summative route" hidden data-filters>
+    <span>Show:</span>
+    {['All', 'WW', 'PT', 'EX'].map((f) => <button type="button" data-filter={f} aria-pressed={f === 'All' ? 'true' : 'false'}>{f}</button>)}
+  </div>
+  <div class="table-wrap">
+    <table class="tap-table">
+      <caption>Term Assessment Plan: competencies, objectives, formative checks and summative routes, in teaching order. Every row links to its evidence.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Week</th>
+          <th scope="col">Competency</th>
+          <th scope="col">Objective and cognitive level</th>
+          <th scope="col">Formative task (Ungraded)</th>
+          <th scope="col">Summative route and assessment</th>
+          <th scope="col">Rule citation and rationale</th>
+          <th scope="col">Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map(({ competency: c, objectives }) => objectives.map(({ objective: o, row: r }) => (
+          <tr id={tapAnchor(o.id)} data-route={r?.route ?? 'none'}>
+            <td><Val v={r?.week ?? c.week} label="week" /></td>
+            <td><strong><Val v={c.code} label={`${c.id} code`} /></strong><br /><Val v={c.text} label="wording" />{c.placeholder && <><br /><span class="badge badge-ph">Placeholder</span></>}</td>
+            <th scope="row" style="font-weight:400;color:inherit"><span class="note">{o.id}</span><br /><Val v={o.text} label="objective" /><br /><em><Val v={o.cognitiveLevel} label="cognitive level" /></em></th>
+            <td>
+              {r?.formativeEntryIds.length
+                ? r.formativeEntryIds.map((id) => <div><a href={idHref(id)}>{id}: {label(id)}</a> <span class="badge badge-ungraded">Ungraded</span></div>)
+                : <span class="pending">Pending: formative task</span>}
+            </td>
+            <td>
+              {r?.route ? <span class={`badge badge-${r.route}`}>{r.route}</span> : <span class="pending">Pending: route</span>}
+              {r?.summativeEntryIds.map((id) => <div><a href={idHref(id)}>{id}: {label(id)}</a></div>)}
+              {r?.route === 'EX' && tosItems(o.id).length > 0 && (
+                <div class="note">TOS: <a href={href(`tos/#${tosRowAnchor(o.id)}`)}>row</a> · Exam items: {tosItems(o.id).map((n, i) => <>{i > 0 && ', '}<a href={href(`mock-exam/#${itemAnchor(n)}`)}>{n}</a></>)}</div>
+              )}
+              {r?.route && r.route !== 'EX' && !tosItems(o.id).length && (
+                <div class="note">Not assessed in EX; assessed through {r.route}.</div>
+              )}
+              {r?.exNote && <div class="note">{r.exNote}</div>}
+            </td>
+            <td><Val v={r?.rule ?? null} label="rule citation" /><br /><span class="note"><Val v={r?.rationale ?? null} label="rationale" /></span></td>
+            <td class="links">
+              {[...(r?.formativeEntryIds ?? []), ...(r?.summativeEntryIds ?? [])].map((id) => <a href={idHref(id)}>Open {id}</a>)}
+            </td>
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="index">Portfolio index</h2>
+  <ul class="section-links">
+    <li><a href={href()}>Introduction</a></li>
+    <li><a href={href('quizzes/')}>Quizzes</a></li>
+    <li><a href={href('assignments/')}>Assignments & Exercises</a></li>
+    <li><a href={href('exit-tickets/')}>Exit Tickets</a></li>
+    <li><a href={href('performance/')}>Performance Task & Rubric</a></li>
+    <li><a href={href('tos/')}>Table of Specifications (TOS-01)</a></li>
+    <li><a href={href('mock-exam/')}>Mock Exam (ME-01)</a></li>
+    <li><a href={href('appendix/')}>Appendix</a></li>
+    <li><a href={href('ai-use/')}>AI Use Note & References</a></li>
+  </ul>
+
+  <h2 id="reflection">Reflection on the plan</h2>
+  <Writing k="reflections/tap" label="TAP reflection" prompts={[
+    'How the plan matches each assessment to its outcome.',
+    'How the plan covers different cognitive levels across the term.',
+    'What you revised, or would revise, after the feedback you actually received.',
+  ]} />
+
+  <script>
+    const bar = document.querySelector<HTMLElement>('[data-filters]');
+    if (bar) {
+      bar.hidden = false;
+      const rows = document.querySelectorAll<HTMLTableRowElement>('.tap-table tbody tr');
+      bar.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+        b.addEventListener('click', () => {
+          const f = b.dataset.filter;
+          bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          rows.forEach((r) => (r.hidden = f !== 'All' && r.dataset.route !== f));
+        }),
+      );
+    }
+  </script>
+</PortfolioLayout>

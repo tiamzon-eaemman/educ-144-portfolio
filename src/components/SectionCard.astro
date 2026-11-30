@@ -1,0 +1,13 @@
+---
+import type { NavItem } from '../data/nav';
+import { href } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { item: NavItem }
+const { item: s } = Astro.props;
+---
+<a class:list={['card', s.tone]} href={href(s.path)}>
+  <span class="ico"><Icon name={s.icon} /></span>
+  <h3>{s.label}</h3>
+  <p>{s.blurb}</p>
+  <span class="reveal">{s.cta} <Icon name="arrow" /></span>
+</a>

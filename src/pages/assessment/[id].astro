@@ -1,0 +1,90 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Outcome from '../../components/Outcome.astro';
+import AssessmentMeta from '../../components/AssessmentMeta.astro';
+import Writing from '../../components/Writing.astro';
+import Reflection from '../../components/Reflection.astro';
+import FileLink from '../../components/FileLink.astro';
+import RubricTable from '../../components/RubricTable.astro';
+import DecisionTable from '../../components/DecisionTable.astro';
+import PageHead from '../../components/PageHead.astro';
+import { entries, slug, typeLabel, typeSection } from '../../data/entries';
+import { tapAnchor } from '../../data/tap';
+import { href } from '../../lib/site';
+import type { Entry } from '../../data/types';
+
+export function getStaticPaths() {
+  return entries.map((e) => ({ params: { id: slug(e.id) }, props: { entry: e } }));
+}
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const k = `entries/${slug(e.id)}`;
+const sec = typeSection[e.type];
+const isPT = e.type === 'performance';
+const isET = e.type === 'exit-ticket';
+const firstObj = e.objectiveIds[0];
+---
+<PortfolioLayout
+  title={`${e.id}: ${e.title}`}
+  current={sec.path.replace('/', '')}
+  backToTap={firstObj ? tapAnchor(firstObj) : true}
+  crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: sec.label, href: href(sec.path) }, { label: e.id }]}
+>
+  <PageHead eyebrow={`${e.id} · ${typeLabel[e.type]}${e.placeholder ? ' · Placeholder' : ''}`} tone={e.status === 'formative' ? 'sage' : 'terracotta'} title={e.title} />
+
+  <Outcome objectiveIds={e.objectiveIds} />
+  <AssessmentMeta entry={e} />
+
+  <ul class="jump" aria-label="On this page">
+    <li><a href="#material">{isPT ? 'Task' : isET ? 'Prompts' : 'Material'}</a></li>
+    {isPT && <li><a href="#rubric">Rubric</a></li>}
+    <li><a href="#key">{isET ? 'Success indicators' : 'Key / scoring'}</a></li>
+    {isET && <li><a href="#decisions">Decisions</a></li>}
+    <li><a href="#rationale">Why it fits</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#output">Complete output</a></li>
+  </ul>
+
+  <h2 id="material">{isPT ? 'Task and learner instructions' : isET ? 'Prompt(s)' : 'Assessment material'}</h2>
+  <Writing k={`${k}/material`} label={isPT ? 'task, context, goal and learner directions' : 'directions and all items (exact final wording)'} prompts={
+    isPT
+      ? ['Authentic context and goal', 'Learner directions, step by step', 'Expected product or performance', 'Resources, constraints and due date (if specified)', 'Criteria learners will be assessed on']
+      : isET
+        ? ['The exact prompt(s) given to learners', 'Format (written, oral, drawn, etc.)']
+        : ['Complete directions', 'All items, with their numbering and final wording unchanged', 'Point value per item or section']
+  } />
+
+  {isPT && (
+    <>
+      <h2 id="rubric">Analytic rubric</h2>
+      <RubricTable rubric={e.rubric} />
+    </>
+  )}
+
+  <h2 id="key">{isET ? 'Expected responses / success indicators' : isPT ? 'Scoring guide' : 'Answer key / scoring guide'}</h2>
+  <Writing k={`${k}/key`} label={isET ? 'expected responses or success indicators' : 'answer key or scoring guide'} />
+
+  {isET && (
+    <>
+      <h2 id="decisions">What will happen with the results</h2>
+      <DecisionTable rows={e.decisions} id={e.id} />
+    </>
+  )}
+
+  <h2 id="rationale">Why this assessment fits</h2>
+  <Writing k={`${k}/rationale`} label="alignment rationale" prompts={[
+    'What learners produce or demonstrate, and why that is direct evidence of the outcome.',
+    'Which cognitive level(s) it targets, and which items or actions show each level.',
+    e.status === 'formative'
+      ? 'Why it is formative (ungraded): what it checks and how the results will guide teaching.'
+      : 'Why the summative route (WW / PT / EX) fits this kind of evidence, citing the rule used in the TAP.',
+  ]} />
+
+  <Reflection k={`${k}/reflection`} />
+
+  <h2 id="output">Complete output</h2>
+  <ul>
+    {e.appendixIds.map((a) => <li><FileLink id={a} /></li>)}
+    {e.objectiveIds.map((o) => <li>Related TAP row: <a href={href(`tap/#${tapAnchor(o)}`)}>{o}</a></li>)}
+  </ul>
+</PortfolioLayout>

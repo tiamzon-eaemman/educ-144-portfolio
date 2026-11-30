@@ -1,0 +1,46 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Val from '../components/Val.astro';
+import FileLink from '../components/FileLink.astro';
+import PageHead from '../components/PageHead.astro';
+import { aiUse } from '../data/aiUse';
+import { sources, DO015_URL, DO009_URL } from '../data/policy';
+import { portfolio } from '../data/portfolio';
+import { href } from '../lib/site';
+---
+<PortfolioLayout title="AI Use Note & References" current="ai-use" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'AI Use Note' }]}>
+  <PageHead eyebrow="Transparency · AI Use Level 2" title="AI Use" accent="Note" lead="This course allows AI Use Level 2. Below is an honest account of where AI was used in this portfolio and what I did myself." />
+
+  <h2 id="rule">Course rule</h2>
+  <div class="prose"><Val v={aiUse.courseRule} label="course AI Use Level 2 rule text" /></div>
+
+  <h2 id="disclosure">Disclosure</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>AI use disclosure</caption>
+      <tbody>
+        {aiUse.rows.map((r) => <tr><th scope="row">{r.field}</th><td><Val v={r.value} label="to be completed by the student" /></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p><FileLink id="APP-AI-01" /></p>
+
+  <h2 id="references">References</h2>
+  <h3>Policy</h3>
+  <ul class="prose">
+    <li>Department of Education. (2026). <em>DO 015, s. 2026 — Revised guidelines on classroom assessment, grading system, and awards and recognition for the K to 12 Basic Education Program</em>. <a href={DO015_URL}>Issuance page</a></li>
+    <li>Department of Education. (2026). <em>DO 009, s. 2026 — Guidelines on the implementation of the three-term school calendar in basic education</em>. <a href={DO009_URL}>Issuance page</a></li>
+  </ul>
+  <h3>Specific sections cited</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>Policy sections used on this site</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Section / page</th><th scope="col">Used for</th></tr></thead>
+      <tbody>
+        {sources.map((s) => <tr><td><a href={s.url}>{s.title.split(' — ')[0]}</a></td><td>{s.section}</td><td>{s.note ?? ''}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <h3>Curriculum</h3>
+  <p><Val v={portfolio.curriculumSource} label="curriculum guide title, year and pages" /></p>
+</PortfolioLayout>
