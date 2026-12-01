@@ -12,9 +12,9 @@ export const appendix: AppendixFile[] = [
   { id: 'APP-ET-01', entryIds: ['ET-01'], title: 'Exit Ticket 1 — prompts and success indicators', type: 'Exit Ticket', path: null, version: null, placeholder: true },
   { id: 'APP-PT-01', entryIds: ['PT-01'], title: 'Performance Task 1 — learner instructions', type: 'Performance Task', path: null, version: null, placeholder: true },
   { id: 'APP-PT-01-RUBRIC', entryIds: ['PT-01'], title: 'Performance Task 1 — analytic rubric', type: 'Analytic Rubric', path: null, version: null, placeholder: true },
-  { id: 'APP-TOS-01', entryIds: ['TOS-01'], title: 'Table of Specifications — final', type: 'TOS', path: null, version: null },
-  { id: 'APP-ME-01', entryIds: ['ME-01'], title: 'Mock Exam — final', type: 'Examination', path: null, version: null },
-  { id: 'APP-ME-01-KEY', entryIds: ['ME-01'], title: 'Mock Exam — answer key', type: 'Answer Key', path: null, version: null },
+  { id: 'APP-TOS-01', entryIds: ['TOS-01'], title: 'Table of Specifications (with Parts 1–4 worksheet)', type: 'TOS', path: 'documents/TOS-01_table-of-specifications_final.pdf', version: 'Final draft' },
+  { id: 'APP-ME-01', entryIds: ['ME-01'], title: 'Science 4 Mock Examination', type: 'Examination', path: 'documents/ME-01_mock-exam_final.pdf', version: 'Final draft' },
+  { id: 'APP-ME-01-KEY', entryIds: ['ME-01'], title: 'Mock Exam answer key and scoring guide', type: 'Answer Key', path: 'documents/ME-01_answer-key_final.pdf', version: 'Final draft' },
   { id: 'APP-AI-01', entryIds: [], title: 'AI Use Note (course-prescribed format)', type: 'Disclosure', path: null, version: null },
 ];
 

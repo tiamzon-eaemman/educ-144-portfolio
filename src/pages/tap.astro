@@ -6,7 +6,7 @@ import PageHead from '../components/PageHead.astro';
 import { portfolio } from '../data/portfolio';
 import { orderedTap, tapAnchor, tapRows } from '../data/tap';
 import { entryById } from '../data/entries';
-import { tos, tosRowAnchor, itemAnchor } from '../data/tosExam';
+import { tosRowAnchor, itemAnchor, tosItemsFor } from '../data/tosExam';
 import { componentNames, componentDescriptions, sourceById, DO015_PDF } from '../data/policy';
 import { href, idHref, resolveWeights } from '../lib/site';
 
@@ -16,10 +16,7 @@ const wwCount = new Set(tapRows.filter((r) => r.route === 'WW').map((r) => r.obj
 const ptCount = new Set(tapRows.filter((r) => r.route === 'PT').map((r) => r.objectiveId)).size;
 const exCount = new Set(tapRows.filter((r) => r.route === 'EX').map((r) => r.objectiveId)).size;
 const label = (id: string) => entryById(id)?.title ?? (id === 'TOS-01' ? 'Table of Specifications' : id === 'ME-01' ? 'Mock Exam' : id);
-const tosItems = (objId: string) => {
-  const r = tos.rows.find((t) => t.objectiveId === objId);
-  return r ? Object.values(r.items).flat().sort((a, b) => a - b) : [];
-};
+const tosItems = tosItemsFor;
 const formula = sourceById('do015-p5');
 ---
 <PortfolioLayout title="Term Assessment Plan" current="tap" crumbs={[{ label: 'Home', href: href() }, { label: 'Term Assessment Plan' }]}>

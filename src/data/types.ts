@@ -143,33 +143,52 @@ export interface AppendixFile {
   placeholder?: boolean;
 }
 
+/** One test-type line inside a TOS objective row, exactly as in the approved TOS. */
+export interface TosPart {
+  type: string;
+  items: number;
+  points: number;
+  band: 'LOTS' | 'HOTS';
+  /** Item-number label as printed, e.g. "I. 4–8". */
+  label: string;
+  /** The individual item numbers that label covers (used for links and checks). */
+  itemNos: number[];
+}
+
 export interface TosRow {
   objectiveId: string;
-  /** Instructional days / time allotment, if the approved TOS uses it. */
-  days?: number | null;
-  /** Weight %, if the approved TOS uses it. */
-  weightPct?: number | null;
-  /** Item numbers per cognitive level key (keys must match `levels`). */
-  items: Record<string, number[]>;
+  topic: string;
+  hours: string;
+  pct: string;
+  /** Computation as printed, e.g. "40(0.2857) = 11.43". */
+  computation: string;
+  items: number;
+  /** Cognitive level as printed in the TOS "Part 2 level" column. */
+  level: string;
+  parts: TosPart[];
 }
 
 export interface Tos {
   id: string;
   title: string;
   version: Text;
-  levels: string[];
+  unit: string;
   rows: TosRow[];
+  /** Totals row as printed. */
+  totals: { hours: string; pct: string; items: number; types: string; points: number; bands: string };
+  notes: string[];
   appendixId: string;
 }
 
 export interface ExamItem {
   n: number;
-  /** Exact final wording. Markdown/HTML allowed. */
+  /** Exact final wording. HTML allowed. */
   stem: string;
   choices?: string[];
+  /** Exact answer from the approved answer key. */
   answer: string;
-  objectiveId?: string;
-  level?: string;
+  /** HTML shown before this item (e.g. a shared choice box). */
+  before?: string;
 }
 
 export interface ExamSection {
@@ -177,14 +196,18 @@ export interface ExamSection {
   title: string;
   directions: string;
   items: ExamItem[];
+  /** HTML shown after the items (e.g. Column B of a matching test). */
+  after?: string;
 }
 
 export interface Exam {
   id: string;
   title: string;
+  heading: string[];
   version: Text;
   generalDirections: Text;
   sections: ExamSection[];
+  keyNotes: string[];
   appendixId: string;
   keyAppendixId: string;
 }

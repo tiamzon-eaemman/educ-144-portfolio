@@ -8,6 +8,7 @@ const objs = objectiveIds.map((id) => ({ id, o: objectiveById(id) }));
 ---
 <section class="outcome" aria-label="Learning outcome">
   <div class="label">Learning outcome{objs.length > 1 ? 's' : ''}</div>
+  {objs.length === 0 && <p><span class="pending">Pending: link this entry to its objective(s)</span></p>}
   {objs.map(({ id, o }) => (
     <p>
       <Val v={o?.text ?? null} label={`${id} wording`} />

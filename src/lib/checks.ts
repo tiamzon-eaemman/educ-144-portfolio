@@ -39,6 +39,9 @@ export function runChecks(): Issue[] {
   ];
   for (const [k, label] of metaFields) if (portfolio[k] == null) add('Metadata', 'gap', `${label} not yet supplied (src/data/portfolio.ts).`);
 
+  if (portfolio.term && /quarter/i.test(portfolio.term))
+    add('Metadata', 'review', `Term is “${portfolio.term}” (as written in the TOS and mock exam), but DO 009, s. 2026 uses a three-term calendar. Confirm with your instructor which label to use; the approved documents are not changed.`);
+
   const w = resolveWeights();
   if (!w) add('TAP: DO 015', 'gap', 'Component weights cannot be shown until key stage and the exact DO 015 group label are set.');
   else if (w.total !== 100) add('TAP: DO 015', 'error', `Component weights total ${w.total}%, not 100%.`);
@@ -123,7 +126,7 @@ export function runChecks(): Issue[] {
   if (!tos.rows.length) add('TOS', 'gap', 'Final TOS not yet transcribed (src/data/tosExam.ts).');
   if (!items.length) add('Mock exam', 'gap', 'Final mock exam not yet transcribed (src/data/tosExam.ts).');
   if (tos.rows.length && items.length) {
-    const tosNums = tos.rows.flatMap((r) => Object.values(r.items).flat());
+    const tosNums = tos.rows.flatMap((r) => r.parts.flatMap((p) => p.itemNos));
     const examNums = items.map((i) => i.n);
     const dupes = tosNums.filter((n, i) => tosNums.indexOf(n) !== i);
     if (dupes.length) add('TOS ↔ exam', 'review', `Item numbers listed more than once in TOS: ${[...new Set(dupes)].join(', ')}.`);
@@ -135,12 +138,19 @@ export function runChecks(): Issue[] {
       const row = tapRows.find((t) => t.objectiveId === r.objectiveId);
       if (!row) add('TOS ↔ TAP', 'review', `TOS objective ${r.objectiveId} has no TAP row.`);
       else if (row.route !== 'EX' && !row.summativeEntryIds.includes('ME-01')) add('TOS ↔ TAP', 'review', `TOS objective ${r.objectiveId} is routed ${row.route ?? '—'} in the TAP but appears in the exam; reconcile.`);
-      for (const k of Object.keys(r.items)) if (!tos.levels.includes(k)) add('TOS', 'error', `Row ${r.objectiveId} uses level “${k}” not in TOS columns.`);
+      const partItems = r.parts.reduce((s, p) => s + p.items, 0);
+      if (partItems !== r.items) add('TOS', 'error', `Row ${r.objectiveId}: parts add up to ${partItems} items but the row says ${r.items}.`);
+      for (const p of r.parts) if (p.itemNos.length !== p.items) add('TOS', 'error', `Row ${r.objectiveId}, ${p.type} (${p.label}): ${p.itemNos.length} item numbers for ${p.items} items.`);
     }
+    const sumItems = tos.rows.reduce((s, r) => s + r.items, 0);
+    const sumPoints = tos.rows.reduce((s, r) => s + r.parts.reduce((t, p) => t + p.points, 0), 0);
+    if (sumItems !== tos.totals.items) add('TOS', 'error', `Rows add up to ${sumItems} items but the total says ${tos.totals.items}.`);
+    if (sumPoints !== tos.totals.points) add('TOS', 'error', `Rows add up to ${sumPoints} points but the total says ${tos.totals.points}.`);
     for (const it of items) {
       if (!it.answer) add('Mock exam', 'review', `Item ${it.n} has no answer key entry.`);
     }
-    if (portfolio.keyStage) add('Mock exam', 'review', `Exam has ${items.length} items. DO 015 Table 4 guides a Term Examination at ${teItems[portfolio.keyStage]}; confirm whether this applies to the mock exam (do not change the approved exam).`);
+    const expected = portfolio.keyStage ? parseInt(teItems[portfolio.keyStage]) : NaN;
+    if (!Number.isNaN(expected) && items.length !== expected) add('Mock exam', 'review', `Exam has ${items.length} items; DO 015 Table 4 guides a Term Examination at ${teItems[portfolio.keyStage!]}. Confirm with your instructor (the approved exam is not changed).`);
   }
 
   // Student writing

@@ -8,12 +8,12 @@ Generated 2026-11-30. The live, always-current version of this list is at `/chec
 |---|---|
 | `ASSESSMENT_PORTFOLIO_WEBSITE_PLAN.md` (implementation brief) | Found; implemented |
 | Project README or instruction files | None present |
-| Assignment 2 (Part 3) | **Missing** |
-| Curriculum guide and term schedule | **Missing** |
+| Assignment 2 (Part 3) | Not supplied separately; the final TOS worksheet (Parts 1–3) supplied the objectives, levels and routing |
+| Curriculum guide and term schedule | Competency wording taken from the TOS (2023 MATATAG Science CG); guide itself and teaching weeks **missing** |
 | Teaching journey / philosophy draft | **Missing** |
 | Quizzes, assignments, exercises, exit tickets | **Missing** |
 | Performance task and analytic rubric | **Missing** |
-| Final TOS; final mock exam and answer key | **Missing** |
+| Final TOS; final mock exam and answer key | **Supplied 2026-12-01** (TOS / MOCKEXAM / ANSWERKEY-FINALDRAFT-TIAMZON.pdf); transcribed and embedded |
 | Instructor / peer feedback | **Missing** |
 | Course instructions, portfolio rubric, AI Use Level 2 policy | **Missing** (only the brief's summary) |
 
@@ -49,6 +49,10 @@ Read from the official scanned PDFs on deped.gov.ph (downloaded 2026-11-30; page
 8. Your preferred host (Netlify, Vercel or GitHub Pages).
 
 ## 4. Flags for your decision
+
+- **Quarter vs term.** The TOS and mock exam say "Fourth Quarter – Earth and Space"; DO 009, s. 2026 uses a three-term calendar. The site shows the label exactly as in your documents. Confirm with your instructor.
+- **Ninth competency.** The TOS says the quarter "covers the nine learning competencies", but only eight are quoted. The TAP must list every competency for the term, so please supply the ninth (or confirm eight).
+- **TOS ↔ exam cross-check passed:** items 1–40 each allocated once; per-objective items 11/6/11/6/6 and points 11/11/16/6/6; totals 40 items, 50 points; 36 LOTS / 4 HOTS (items 11, 17, 39, 40) — consistent across TOS, exam and answer key.
 
 - If the mock exam is meant to model a Term Examination, DO 015 Table 4 sets 50 items for KS3 and 60 for KS4. The site only reports the count and will not change the exam.
 - DO 015 calls WW "Written/Oral Works" and PT "Product/Performance Tasks". The site uses these official names. Check that Assignment 2 uses the same terms.
