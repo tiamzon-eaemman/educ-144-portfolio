@@ -1,5 +1,6 @@
 import type { AppendixFile } from './types';
 import { exitTicketFiles } from './exitTickets';
+import { assignmentFiles } from './assignments';
 
 /**
  * Appendix index — every complete output.
@@ -11,7 +12,6 @@ export const appendix: AppendixFile[] = [
   { id: 'APP-Q-02', entryIds: ['Q-02'], title: 'Quiz Sheet', type: 'Quiz', path: 'documents/Q-02_quiz-sheet.pdf', version: 'Final' },
   { id: 'APP-Q-01-KEY', entryIds: ['Q-01'], title: 'Online Quiz: answer key', type: 'Answer Key', path: 'documents/Q-01_online-quiz_answer-key.pdf', version: 'Final' },
   { id: 'APP-Q-02-KEY', entryIds: ['Q-02'], title: 'Quiz Sheet: answer key', type: 'Answer Key', path: 'documents/Q-02_quiz-sheet_answer-key.pdf', version: 'Final' },
-  { id: 'APP-AS-01', entryIds: ['AS-01'], title: 'Assignment 1 — task and scoring guide', type: 'Assignment', path: null, version: null, placeholder: true },
   { id: 'APP-EXR-01', entryIds: ['EXR-01'], title: 'Exercise Worksheet', type: 'Exercise', path: 'documents/EXR-01_exercise-worksheet.pdf', version: 'Final' },
   { id: 'APP-EXR-01-KEY', entryIds: ['EXR-01'], title: 'Exercise Worksheet: answer key', type: 'Answer Key', path: 'documents/EXR-01_exercise-worksheet_answer-key.pdf', version: 'Final' },
   { id: 'APP-PT-01', entryIds: ['PT-01'], title: 'Performance Task 1 — learner instructions', type: 'Performance Task', path: null, version: null, placeholder: true },
@@ -22,7 +22,7 @@ export const appendix: AppendixFile[] = [
   { id: 'APP-AI-01', entryIds: [], title: 'AI Use Note (course-prescribed format)', type: 'Disclosure', path: null, version: null },
 ];
 
-appendix.push(...exitTicketFiles);
+appendix.push(...assignmentFiles, ...exitTicketFiles);
 
 export const appendixById = (id: string) => appendix.find((a) => a.id === id);
 export const appendixAnchor = (id: string) => id.toLowerCase();

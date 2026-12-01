@@ -1,5 +1,6 @@
 import type { Entry, EntryType } from './types';
 import { exitTickets } from './exitTickets';
+import { assignments } from './assignments';
 
 /**
  * Assessment entries (quizzes, assignments, exercises, exit tickets, performance tasks).
@@ -43,19 +44,6 @@ export const entries: Entry[] = [
     appendixIds: ['APP-Q-02', 'APP-Q-02-KEY'],
   },
   {
-    id: 'AS-01',
-    title: 'Assignment 1',
-    type: 'assignment',
-    // TOS worksheet Part 3 routes Objectives 6 and 8 to Written/Oral Works.
-    objectiveIds: ['OBJ-06', 'OBJ-08'],
-    cognitiveLevels: null,
-    status: 'summative',
-    route: 'WW',
-    week: null,
-    appendixIds: ['APP-AS-01'],
-    placeholder: true,
-  },
-  {
     id: 'EXR-01',
     title: 'Exercise Worksheet',
     type: 'exercise',
@@ -87,7 +75,7 @@ export const entries: Entry[] = [
   },
 ];
 
-entries.push(...exitTickets);
+entries.push(...assignments, ...exitTickets);
 
 export const entryById = (id: string) => entries.find((e) => e.id === id);
 export const entriesOfType = (...types: EntryType[]) => entries.filter((e) => types.includes(e.type));

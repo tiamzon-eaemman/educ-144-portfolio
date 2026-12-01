@@ -9,8 +9,8 @@ export const portfolio: Portfolio = {
   title: 'Assessment Portfolio',
   studentName: null,
   showStudentName: false,
-  // The project folder is named "EDUC-144"; confirm the official course code/title before filling this.
-  course: null,
+  // Confirmed by the author.
+  course: 'EDUC 144',
   instructor: null,
   subject: 'Science',
   gradeLevel: 'Grade 4',
