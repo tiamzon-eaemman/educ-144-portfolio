@@ -1,0 +1,5 @@
+---
+feedback: received
+---
+
+One strength of this assessment, I think, is how closely the exam follows the TOS: all 40 items and 50 points line up with the blueprint, and writing narrower exam versions of Objectives 9 to 11 let me sample soils, weather and the Sun in proportion to the time we spent on each. When my instructor reviewed my second draft, the feedback confirmed this alignment but noted that some cells in my final TOS table had shifted to the wrong rows, that the essays had no answer key or rubric, that Item 9 could be read two ways, and that Items 12 and 40 both tested typhoon safety. In the final draft, I realigned the percentage and item-count cells with the computation table and attached an answer key with an analytic rubric showing how the 6 points for Items 39 and 40 are distributed. I also reworded Item 9 to state that a wind vane points toward the direction the wind comes from, and changed Item 12 to focus on safety during extreme heat. These revisions make the exam fairer and clearer, since students are now scored by visible criteria and are no longer penalized for an ambiguous stem or tested twice on the same skill.

@@ -3,6 +3,7 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import FileLink from '../components/FileLink.astro';
 import PageHead from '../components/PageHead.astro';
 import PdfViewer from '../components/PdfViewer.astro';
+import Reflection from '../components/Reflection.astro';
 import { exam, examItems, itemAnchor, tosRowAnchor, tosInfoFor } from '../data/tosExam';
 import { portfolio } from '../data/portfolio';
 import { href } from '../lib/site';
@@ -94,8 +95,8 @@ const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     <ul class="prose">{exam.keyNotes.map((n) => <li>{n}</li>)}</ul>
   </details>
 
-  <h2 id="reflection">Reflection</h2>
-  <p>The reflection on how the TOS and mock exam align is on the <a href={href('tos/#reflection')}>TOS page</a>.</p>
+  <Reflection k="reflections/tos-exam" heading="Reflection: TOS and mock exam alignment" />
+  <p class="note">Coverage and cognitive balance are explained on the <a href={href('tos/#explanation')}>TOS page</a>.</p>
 
   <h2 id="output">Complete output</h2>
   <ul>
