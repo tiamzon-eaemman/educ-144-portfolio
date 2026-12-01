@@ -1,21 +1,14 @@
 ---
-/**
- * Reflection and revision block. Reads src/writing/<k>.md.
- * Frontmatter `feedback: received | prospective` controls the label so prospective
- * revisions are never presented as responses to feedback that was not received.
- */
-import { getWriting } from '../lib/writing';
+/** Short reflection block (src/writing/<k>.md), as the course asks for every entry. */
 import Writing from './Writing.astro';
 interface Props { k: string; heading?: string }
-const { k, heading = 'Reflection and revision' } = Astro.props;
-const fm = getWriting(k)?.frontmatter;
-const label = fm?.feedback === 'received' ? 'Based on feedback received' : fm?.feedback === 'prospective' ? 'Prospective revision — feedback not yet received' : null;
+const { k, heading = 'Reflection' } = Astro.props;
 ---
 <h2 id="reflection">{heading}</h2>
-{label && <p><span class="badge badge-route">{label}</span></p>}
-<Writing k={k} label="reflection and revision" prompts={[
-  'One specific strength of this assessment, in your own words.',
-  'The actual feedback you received (who/when, paraphrased accurately) — or state that none was received yet.',
-  'The concrete change you made (before → after) and why it improves alignment, fairness or clarity.',
-  'If no feedback was received, label the revision as prospective.',
-]} />
+<div class="panel">
+  <Writing k={k} label="short reflection" prompts={[
+    'The learning outcome.',
+    'Why this method fits that outcome and its cognitive level.',
+    'What you would revise after feedback.',
+  ]} />
+</div>

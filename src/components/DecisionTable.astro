@@ -4,7 +4,7 @@ interface Props { rows: DecisionRow[] | null | undefined; id: string }
 const { rows, id } = Astro.props;
 ---
 {rows && rows.length ? (
-  <div class="table-wrap">
+  <div class="table-wrap decision-table">
     <table>
       <caption>{id}: what I will do with the results</caption>
       <thead><tr><th scope="col">Evidence from learner responses</th><th scope="col">Instructional action</th><th scope="col">Next step</th></tr></thead>

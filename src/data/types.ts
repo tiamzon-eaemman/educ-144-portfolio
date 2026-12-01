@@ -127,6 +127,14 @@ export interface Entry {
   appendixIds: string[];
   /** Exit tickets only: tailored decision table. */
   decisions?: DecisionRow[] | null;
+  /** The entry's own learning outcome, as worded on the material (shown first on the page). */
+  outcome?: string;
+  /** Online quizzes: public link to the live form. */
+  formUrl?: string;
+  /** Short label for the format, e.g. "Online quiz (Google Form)". */
+  format?: string;
+  /** Total score as printed on the material. */
+  totalPoints?: number;
   /** Performance task only: approved analytic rubric. */
   rubric?: Rubric | null;
   placeholder?: boolean;

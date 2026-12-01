@@ -6,7 +6,7 @@ import PageHead from '../components/PageHead.astro';
 import { portfolio } from '../data/portfolio';
 import { orderedTap, tapAnchor, tapRows } from '../data/tap';
 import { entryById } from '../data/entries';
-import { tosRowAnchor, itemAnchor, tosItemsFor } from '../data/tosExam';
+import { tosItemsFor } from '../data/tosExam';
 import { componentNames, componentDescriptions, sourceById, DO015_PDF } from '../data/policy';
 import { href, idHref, resolveWeights } from '../lib/site';
 
@@ -88,9 +88,12 @@ const formula = sourceById('do015-p5');
             </td>
             <td>
               {r?.route ? <span class={`badge badge-${r.route}`}>{r.route}</span> : <span class="pending">Pending: route</span>}
-              {r?.summativeEntryIds.map((id) => <div><a href={idHref(id)}>{id}: {label(id)}</a></div>)}
+              {r?.summativeEntryIds.map((id) => {
+                const er = entryById(id)?.route;
+                return <div><a href={idHref(id)}>{id}: {label(id)}</a>{er && er !== r.route && <> <span class={`badge badge-${er}`} title={`Also graded as ${er}`}>also {er}</span></>}</div>;
+              })}
               {r?.route === 'EX' && tosItems(o.id).length > 0 && (
-                <div class="note">TOS: <a href={href(`tos/#${tosRowAnchor(o.id)}`)}>row</a> · Exam items: {tosItems(o.id).map((n, i) => <>{i > 0 && ', '}<a href={href(`mock-exam/#${itemAnchor(n)}`)}>{n}</a></>)}</div>
+                <div class="note">Exam items {tosItems(o.id).join(', ')} (see <a href={href('tos/')}>TOS</a>)</div>
               )}
               {r?.route && r.route !== 'EX' && !tosItems(o.id).length && (
                 <div class="note">Not assessed in EX; assessed through {r.route}.</div>

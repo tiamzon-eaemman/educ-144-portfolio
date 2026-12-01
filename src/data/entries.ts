@@ -1,4 +1,5 @@
 import type { Entry, EntryType } from './types';
+import { exitTickets } from './exitTickets';
 
 /**
  * Assessment entries (quizzes, assignments, exercises, exit tickets, performance tasks).
@@ -15,15 +16,31 @@ import type { Entry, EntryType } from './types';
 export const entries: Entry[] = [
   {
     id: 'Q-01',
-    title: 'Quiz 1',
+    title: 'Online Quiz (Google Form)',
     type: 'quiz',
-    // Per the TOS worksheet (Part 3), quizzes are formative only. Link the objective(s) once supplied.
-    objectiveIds: [],
+    format: 'Online quiz · Google Form',
+    totalPoints: 10,
+    formUrl: 'https://forms.gle/RyojVGLFKYc18adY8',
+    // Quizzes are formative only (TOS worksheet, Part 3). Items → objectives:
+    // 3 & 7 → OBJ-03 · 4 & 6 → OBJ-05 · 1, 2 & 8 → OBJ-09 · 5 → OBJ-10 · 9 & 10 → OBJ-11
+    objectiveIds: ['OBJ-03', 'OBJ-05', 'OBJ-09', 'OBJ-10', 'OBJ-11'],
     cognitiveLevels: null,
     status: 'formative',
     week: null,
-    appendixIds: ['APP-Q-01'],
-    placeholder: true,
+    appendixIds: ['APP-Q-01', 'APP-Q-01-KEY'],
+  },
+  {
+    id: 'Q-02',
+    title: 'Quiz Sheet',
+    type: 'quiz',
+    format: 'Paper quiz sheet',
+    totalPoints: 15,
+    // Items → objectives: 4 & 5 → OBJ-03 · 6 & 7 → OBJ-05 · 11 (essay) → OBJ-07 · 1–3 → OBJ-09 · 9 → OBJ-10 · 8 & 10 → OBJ-11
+    objectiveIds: ['OBJ-03', 'OBJ-05', 'OBJ-07', 'OBJ-09', 'OBJ-10', 'OBJ-11'],
+    cognitiveLevels: null,
+    status: 'formative',
+    week: null,
+    appendixIds: ['APP-Q-02', 'APP-Q-02-KEY'],
   },
   {
     id: 'AS-01',
@@ -40,28 +57,18 @@ export const entries: Entry[] = [
   },
   {
     id: 'EXR-01',
-    title: 'Exercise 1',
+    title: 'Exercise Worksheet',
     type: 'exercise',
-    objectiveIds: [],
+    format: 'Paper exercise worksheet',
+    totalPoints: 20,
+    // Graded Written Work (confirmed by the author). Items → objectives:
+    // Part I A (1–5) → OBJ-03 · Part I B (6–10) → OBJ-09 · Problems 1–2 (weather log) → OBJ-05 · Problem 3 (shadow lengths) → OBJ-10
+    objectiveIds: ['OBJ-03', 'OBJ-05', 'OBJ-09', 'OBJ-10'],
     cognitiveLevels: null,
-    status: 'formative',
+    status: 'summative',
+    route: 'WW',
     week: null,
-    appendixIds: ['APP-EXR-01'],
-    placeholder: true,
-  },
-  {
-    id: 'ET-01',
-    title: 'Exit Ticket 1',
-    type: 'exit-ticket',
-    objectiveIds: [],
-    cognitiveLevels: null,
-    status: 'formative',
-    week: null,
-    estimatedTime: null,
-    appendixIds: ['APP-ET-01'],
-    // Replace with the decision table tailored to this ticket's actual items.
-    decisions: null,
-    placeholder: true,
+    appendixIds: ['APP-EXR-01', 'APP-EXR-01-KEY'],
   },
   {
     id: 'PT-01',
@@ -79,6 +86,8 @@ export const entries: Entry[] = [
     placeholder: true,
   },
 ];
+
+entries.push(...exitTickets);
 
 export const entryById = (id: string) => entries.find((e) => e.id === id);
 export const entriesOfType = (...types: EntryType[]) => entries.filter((e) => types.includes(e.type));

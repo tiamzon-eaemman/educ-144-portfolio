@@ -2,121 +2,27 @@
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import Writing from '../components/Writing.astro';
 import Reflection from '../components/Reflection.astro';
-import FileLink from '../components/FileLink.astro';
 import PageHead from '../components/PageHead.astro';
 import PdfViewer from '../components/PdfViewer.astro';
-import { tos, tosRowAnchor, itemAnchor } from '../data/tosExam';
-import { objectiveById, tapAnchor } from '../data/tap';
+import { tos, tosRowAnchor } from '../data/tosExam';
+import { tapAnchor } from '../data/tap';
 import { href } from '../lib/site';
-
 const objNo = (id: string) => Number(id.replace('OBJ-', ''));
-/** Turn a printed label like "I. 4–8" into links to each exam item. */
-const itemLinks = (nos: number[]) => nos;
 ---
-<PortfolioLayout title="Table of Specifications" current="tos" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'TOS-01' }]}>
-  <PageHead eyebrow="TOS-01 · Final draft" title="Table of" accent="Specifications" lead="The final blueprint for the Science 4 mock exam: which examination-routed objectives it samples, how many items each gets from the planned instructional hours, and exactly which item numbers carry them.">
-    <div class="stat-row">
-      <span class="chip"><b>{tos.rows.length}</b> exam objectives</span>
-      <span class="chip"><b>{tos.totals.items}</b> items · <b>{tos.totals.points}</b> points</span>
-      <span class="chip"><b>{tos.totals.bands}</b></span>
-      <span class="chip">Unit <b>{tos.unit}</b></span>
+<PortfolioLayout title="Table of Specifications" current="tos" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'Table of Specifications' }]}>
+  <PageHead eyebrow="g. Table of Specifications · Final draft" title="Table of" accent="Specifications" lead="The final blueprint of the mock exam: 40 items, 50 points.">
+    <div class="tags">
+      <span class="chip">Exam objectives <span>{tos.rows.map((r, i) => <>{i > 0 && ', '}<a id={tosRowAnchor(r.objectiveId)} href={href(`tap/#${tapAnchor(r.objectiveId)}`)}>{objNo(r.objectiveId)}</a></>)}</span></span>
       <a class="chip" href={href('mock-exam/')}>Linked exam <b>ME-01 →</b></a>
     </div>
   </PageHead>
 
-  <ul class="jump" aria-label="On this page">
-    <li><a href="#document">Full TOS document</a></li>
-    <li><a href="#table">Interactive table</a></li>
-    <li><a href="#notes">Notes</a></li>
-    <li><a href="#explanation">Coverage &amp; balance</a></li>
-    <li><a href="#reflection">Reflection</a></li>
-  </ul>
-
-  <h2 id="document">Full TOS document</h2>
-  <p class="prose">The complete approved file, including the Part 1–3 worksheet (ABCD objectives, cognitive levels and routing) that the table is built from. It opens right here; no download needed.</p>
   <PdfViewer id={tos.appendixId} />
-
-  <h2 id="table">Interactive table</h2>
-  <p class="prose note">The same table as in the PDF, transcribed unchanged. Item numbers link to the exact question in the mock exam, and objective numbers link to their row in the Term Assessment Plan.</p>
-  <div class="table-wrap">
-    <table class="tos-table">
-      <caption>Table of Specifications: Science 4 Mock Examination ({tos.unit})</caption>
-      <thead>
-        <tr>
-          <th scope="col">Objective No.</th>
-          <th scope="col" class="num">No. of hours</th>
-          <th scope="col">%</th>
-          <th scope="col">No. of items</th>
-          <th scope="col">Type of Test</th>
-          <th scope="col" class="num">Number of Items</th>
-          <th scope="col" class="num">Points</th>
-          <th scope="col">LOTS or HOTS</th>
-          <th scope="col">Specific Item No.</th>
-        </tr>
-      </thead>
-      <tbody>
-        {tos.rows.map((r) => r.parts.map((p, i) => (
-          <tr id={i === 0 ? tosRowAnchor(r.objectiveId) : undefined} class:list={{ 'obj-start': i === 0 }}>
-            {i === 0 && (
-              <>
-                <th scope="rowgroup" rowspan={r.parts.length} class="obj-cell">
-                  <a href={href(`tap/#${tapAnchor(r.objectiveId)}`)}>Objective {objNo(r.objectiveId)}</a>
-                  <div class="note" style="font-weight:400">{r.topic}</div>
-                  <div class="note" style="font-weight:400"><em>{r.level}</em></div>
-                </th>
-                <td rowspan={r.parts.length} class="num">{r.hours}</td>
-                <td rowspan={r.parts.length}>{r.pct}</td>
-                <td rowspan={r.parts.length}>{r.computation} → <strong>{r.items}</strong></td>
-              </>
-            )}
-            <td>{p.type}</td>
-            <td class="num">{p.items}</td>
-            <td class="num">{p.points}</td>
-            <td><span class={`badge badge-${p.band}`}>{p.band}</span></td>
-            <td>
-              {p.label.split(' ')[0]}{' '}
-              {itemLinks(p.itemNos).map((n, k) => <>{k > 0 && ', '}<a href={href(`mock-exam/#${itemAnchor(n)}`)}>{n}</a></>)}
-            </td>
-          </tr>
-        )))}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">Total</th>
-          <td class="num">{tos.totals.hours}</td>
-          <td>{tos.totals.pct}</td>
-          <td><strong>{tos.totals.items}</strong></td>
-          <td>{tos.totals.types}</td>
-          <td class="num">{tos.totals.items}</td>
-          <td class="num"><strong>{tos.totals.points}</strong></td>
-          <td>{tos.totals.bands}</td>
-          <td>I. 1–17, II. 18–25, III. 26–29, IV. 30–38, V. 39–40</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <h3>Objectives in this blueprint</h3>
-  <ul class="prose">
-    {tos.rows.map((r) => (
-      <li><strong>Objective {objNo(r.objectiveId)}:</strong> {objectiveById(r.objectiveId)?.text}</li>
-    ))}
-  </ul>
-
-  <h2 id="notes">Notes from the approved TOS</h2>
-  <ul class="prose">{tos.notes.map((n) => <li>{n}</li>)}</ul>
 
   <h2 id="explanation">Outcome coverage and cognitive balance</h2>
   <div class="panel">
-    <Writing k="reflections/tos-coverage" label="TOS coverage explanation" prompts={[
-      'Which objectives the exam covers, and why those (instructional time, importance).',
-      'How the items are spread across LOTS and HOTS, and why.',
-      'Which term objectives are assessed through WW or PT instead of the exam.',
-    ]} />
+    <Writing k="reflections/tos-coverage" label="TOS coverage explanation" />
   </div>
 
-  <Reflection k="reflections/tos-exam" heading="Reflection: TOS and mock exam alignment" />
-
-  <h2 id="output">Complete output</h2>
-  <ul><li><FileLink id={tos.appendixId} /></li></ul>
+  <Reflection k="reflections/tos-exam" heading="Reflection: from first draft to final" />
 </PortfolioLayout>

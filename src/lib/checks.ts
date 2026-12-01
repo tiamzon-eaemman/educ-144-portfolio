@@ -91,17 +91,17 @@ export function runChecks(): Issue[] {
   // Entries
   for (const e of entries) {
     const k = `entries/${slug(e.id)}`;
-    for (const part of ['material', 'rationale', 'reflection'])
-      if (!hasWriting(`${k}/${part}`)) add(`Entry ${e.id}`, 'gap', `${part}.md missing (src/writing/${k}/${part}.md).`);
-    if (e.type !== 'exit-ticket' && !hasWriting(`${k}/key`)) add(`Entry ${e.id}`, 'gap', 'key.md (answer key / scoring guide) missing.');
+    const files = e.appendixIds.map((a) => appendixById(a));
+    if (!files.some((a) => a && a.type !== 'Answer Key' && a.path)) add(`Entry ${e.id}`, 'gap', 'Complete output file not yet supplied.');
+    if (!hasWriting(`${k}/reflection`)) add(`Entry ${e.id}`, 'gap', `Short reflection missing (src/writing/${k}/reflection.md).`);
+    if (e.type !== 'exit-ticket' && !hasWriting(`${k}/key`) && !files.some((a) => a?.type === 'Answer Key' && a.path)) add(`Entry ${e.id}`, 'gap', 'Answer key / scoring guide missing.');
     if (!e.objectiveIds.length) add(`Entry ${e.id}`, 'error', 'No learning outcome linked.');
     for (const o of e.objectiveIds) if (!objectiveById(o)) add(`Entry ${e.id}`, 'error', `Unknown objective ${o}.`);
-    if (!e.cognitiveLevels) add(`Entry ${e.id}`, 'gap', 'Cognitive level(s) missing.');
     if (e.status === 'summative' && !e.route) add(`Entry ${e.id}`, 'gap', 'Summative route not set.');
-    if (e.type === 'exit-ticket' && !e.decisions?.length) add(`Entry ${e.id}`, 'gap', 'Tailored decision table (reteach / regroup / move on) missing.');
+    if (e.type === 'exit-ticket' && !e.decisions?.length) add(`Entry ${e.id}`, 'review', 'Make sure the ticket file or reflection says what you would do with the results (reteach, regroup or move on).');
     if (e.type === 'performance') {
-      if (!e.rubric) add(`Entry ${e.id}`, 'gap', 'Analytic rubric missing.');
-      else {
+      if (!e.rubric && !files.some((a) => a?.type === 'Analytic Rubric' && a.path)) add(`Entry ${e.id}`, 'gap', 'Analytic rubric missing (add the rubric file).');
+      else if (e.rubric) {
         const r = e.rubric;
         r.criteria.forEach((c) => {
           if (c.descriptors.length !== r.levels.length) add(`Entry ${e.id}`, 'error', `Rubric criterion “${c.name}” has ${c.descriptors.length} descriptors for ${r.levels.length} levels.`);
@@ -154,7 +154,7 @@ export function runChecks(): Issue[] {
   }
 
   // Student writing
-  for (const k of ['intro/journey', 'intro/philosophy', 'intro/practice', 'reflections/tap', 'reflections/tos-coverage', 'reflections/tos-exam', 'reflections/appendix'])
+  for (const k of ['intro/journey', 'intro/philosophy', 'reflections/tap', 'reflections/tos-coverage', 'reflections/tos-exam'])
     if (!hasWriting(k)) add('Student writing', 'gap', `src/writing/${k}.md not yet supplied.`);
 
   // AI note

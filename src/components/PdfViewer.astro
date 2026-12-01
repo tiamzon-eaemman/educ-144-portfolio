@@ -61,7 +61,8 @@ const src = a?.path ? fileHref(a.path) : null;
         canvas.setAttribute('role', 'img');
         canvas.setAttribute('aria-label', `Page ${i} of ${doc.numPages}`);
         box.appendChild(canvas);
-        await page.render({ canvasContext: canvas.getContext('2d')!, viewport: vp }).promise;
+        // 'print' intent draws without waiting on animation frames, so background tabs finish too.
+        await page.render({ canvasContext: canvas.getContext('2d')!, viewport: vp, intent: 'print' }).promise;
       }
       if (count) count.textContent = `${doc.numPages} page${doc.numPages === 1 ? '' : 's'}`;
     } catch {

@@ -2,10 +2,8 @@
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import Val from '../components/Val.astro';
 import Writing from '../components/Writing.astro';
-import SectionCard from '../components/SectionCard.astro';
 import Icon from '../components/Icon.astro';
 import { portfolio } from '../data/portfolio';
-import { sections } from '../data/nav';
 import { competencies, objectives, tapRows } from '../data/tap';
 import { href, resolveWeights } from '../lib/site';
 
@@ -17,22 +15,30 @@ const bars = [
   { k: 'PT', color: 'var(--sage)', pct: w?.row.PT ?? null, count: routed('PT') },
   { k: 'EX', color: 'var(--earth-500)', pct: w?.row.EX ?? null, count: routed('EX') },
 ];
-const cardKeys = ['tap', 'quizzes', 'assignments', 'exit-tickets', 'performance', 'tos', 'mock-exam', 'appendix', 'ai-use'];
+
+/** Contents in the order of the course instructions (a–i), with the rubric criterion each one serves. */
+const contents = [
+  { l: 'a', t: 'Introduction', d: 'My journey so far and my teaching philosophy', p: '#journey', c: '1 · Philosophy & journey' },
+  { l: 'b', t: 'Term Assessment Plan', d: 'Every competency, its formative task and summative route', p: 'tap/', c: '2–3 · TAP' },
+  { l: 'c', t: 'Quizzes', d: 'Online quiz and quiz sheet', p: 'quizzes/', c: '4 · Written tools' },
+  { l: 'd', t: 'Assignments and exercises', d: 'Written tasks and the exercise worksheet', p: 'assignments/', c: '4 · Written tools' },
+  { l: 'e', t: 'Exit tickets', d: 'With what I would do with the results', p: 'exit-tickets/', c: '5 · Exit tickets' },
+  { l: 'f', t: 'Performance-based assessment', d: 'The performance task and its analytic rubric', p: 'performance/', c: '6 · Performance task' },
+  { l: 'g', t: 'Table of Specifications', d: 'Final draft', p: 'tos/', c: '8 · TOS & exam' },
+  { l: 'h', t: 'Mock Exam', d: 'Final draft and answer key', p: 'mock-exam/', c: '8 · TOS & exam' },
+  { l: 'i', t: 'Appendix', d: 'All complete outputs, labelled to match the entries', p: 'appendix/', c: '9 · Organization' },
+  { l: '+', t: 'AI Use Note', d: 'AI Use Level 2 disclosure', p: 'ai-use/', c: 'Required attachment' },
+];
 ---
-<PortfolioLayout title="Introduction" current="home" description="Digital assessment portfolio: teaching philosophy, term assessment plan, assessments, TOS, mock exam and appendix.">
+<PortfolioLayout title="Introduction" current="home" description="Assessment portfolio: teaching philosophy, term assessment plan, assessments, TOS, mock exam and appendix.">
   <section class="hero">
     <div>
-      <div class="eyebrow">Assessment Portfolio • {portfolio.course ?? 'Course pending'}</div>
+      <div class="eyebrow">Assessment Portfolio · {portfolio.subject} · {portfolio.gradeLevel}</div>
       <h1>Assessment that <span class="accent">guides</span> real learning.</h1>
-      <p class="lead">A term of assessments, each matched to a learning outcome, routed under DepEd’s new grading policy, and revised after feedback.</p>
+      <p class="lead">A compilation of the assessments I designed this semester. Start with the Term Assessment Plan: every entry is one click away from it.</p>
       <div class="actions">
         <a class="btn btn-dark" href={href('tap/')}>Explore Term Assessment Plan <Icon name="arrow" /></a>
-        <a class="btn btn-ghost" href="#journey">Read my introduction</a>
-      </div>
-      <div class="hero-meta">
-        <span class="chip">Subject <b><Val v={portfolio.subject} label="subject" /></b></span>
-        <span class="chip">Grade <b><Val v={portfolio.gradeLevel} label="grade" /></b></span>
-        <span class="chip">Term <b><Val v={portfolio.term} label="term" /></b></span>
+        <a class="btn btn-ghost" href="#contents">See all contents</a>
       </div>
     </div>
 
@@ -45,55 +51,48 @@ const cardKeys = ['tap', 'quizzes', 'assignments', 'exit-tickets', 'performance'
             <div class="tc-bar" role="listitem">
               <b>{b.k}</b>
               <span class="track"><span class="fill" style={`width:${b.pct ?? Math.round((b.count / total) * 100)}%;background:${b.color}`}></span></span>
-              <span class="num">{b.pct != null ? `${b.pct}%` : b.count ? `${b.count} obj.` : '—'}</span>
+              <span class="num">{b.pct != null ? `${b.pct}%` : '—'}</span>
             </div>
           ))}
         </div>
-        <p class="note" style="margin:18px 0 0">{w ? `DO 015, s. 2026, ${w.table}` : 'Weights appear once subject & grade are verified.'}</p>
+        <p class="note" style="margin:18px 0 0">{w ? `Weights from DO 015, s. 2026, ${w.table}` : ''}</p>
       </div>
       <div class="tc-note">Every assessment is one click away from the plan.</div>
     </div>
   </section>
 
-  <div class="cards three">
-    {cardKeys.map((k) => <SectionCard item={sections[k]} />)}
-  </div>
+  <h2 id="contents">Contents</h2>
+  <ul class="toc">
+    {contents.map((c) => (
+      <li>
+        <a href={c.p.startsWith('#') ? c.p : href(c.p)}>
+          <span class="letter">{c.l}</span>
+          <span><span class="t">{c.t}</span><span class="d">{c.d}</span></span>
+          <span class="crit">Rubric {c.c}</span>
+          <Icon name="arrow" />
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <h2 id="journey">My journey so far</h2>
   <div class="panel">
     <Writing k="intro/journey" label="My journey so far" prompts={[
       'Where you started: what you believed about assessment before this course.',
       'What you learned from designing the assessments in this portfolio.',
-      'One challenge you faced and how you worked through it.',
-      'How your thinking changed. Use only your real experiences; leave out practicum details you did not have.',
+      'One challenge and how your thinking changed.',
     ]} />
   </div>
 
   <h2 id="philosophy">My teaching philosophy</h2>
   <div class="panel">
     <Writing k="intro/philosophy" label="My teaching philosophy" prompts={[
-      'How you see learning and the role of assessment in it.',
-      'Your view on alignment, fairness and inclusion.',
-      'Why timely feedback and responsive teaching matter to you.',
+      'Specific beliefs about how learners learn and what assessment is for.',
+      'Refer to at least two later entries (e.g., Q-01, ME-01) that show these beliefs.',
     ]} />
   </div>
 
-  <h2 id="practice">Connection to my practice</h2>
-  <div class="panel">
-    <Writing k="intro/practice" label="Connection to my practice" prompts={[
-      'One or two concrete examples from entries in this portfolio (link them by ID, e.g. PT-01) that show your philosophy in action.',
-    ]} />
-  </div>
-
-  <h2 id="scope">Scope of this portfolio</h2>
-  <dl class="meta-grid">
-    {portfolio.showStudentName && <div><dt>Name</dt><dd><Val v={portfolio.studentName} label="name" /></dd></div>}
-    <div><dt>Course</dt><dd><Val v={portfolio.course} label="course" /></dd></div>
-    <div><dt>Subject</dt><dd><Val v={portfolio.subject} label="subject" /></dd></div>
-    <div><dt>Grade</dt><dd><Val v={portfolio.gradeLevel} label="grade" /></dd></div>
-    <div><dt>Term</dt><dd><Val v={portfolio.term} label="term" /> · <Val v={portfolio.schoolYear} label="school year" /></dd></div>
-  </dl>
-  <p class="prose">
-    The term follows the three-term school calendar (DO 009, s. 2026), and assessment follows DO 015, s. 2026. Every assessment is reachable from the <a href={href('tap/')}>Term Assessment Plan</a>. Complete files are in the <a href={href('appendix/')}>Appendix</a>, and AI use is disclosed in the <a href={href('ai-use/')}>AI Use Note</a>.
+  <p class="note" style="margin-top:28px">
+    <Val v={portfolio.subject} label="subject" /> · <Val v={portfolio.gradeLevel} label="grade" /> · <Val v={portfolio.term} label="term" />. Assessment follows DO 015, s. 2026; the school calendar follows DO 009, s. 2026.
   </p>
 </PortfolioLayout>

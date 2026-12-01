@@ -1,106 +1,28 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import FileLink from '../components/FileLink.astro';
 import PageHead from '../components/PageHead.astro';
 import PdfViewer from '../components/PdfViewer.astro';
 import Reflection from '../components/Reflection.astro';
-import { exam, examItems, itemAnchor, tosRowAnchor, tosInfoFor } from '../data/tosExam';
-import { portfolio } from '../data/portfolio';
+import { exam, tos } from '../data/tosExam';
+import { tapAnchor } from '../data/tap';
 import { href } from '../lib/site';
-
-const items = examItems();
 const objNo = (id: string) => Number(id.replace('OBJ-', ''));
-const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 ---
-<PortfolioLayout title="Mock Exam" current="mock-exam" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'ME-01' }]}>
-  <PageHead eyebrow="ME-01 · Final draft" tone="terracotta" title="Mock" accent="Exam" lead="The approved Science 4 mock examination. Read the original file below, or browse the questions one by one, each tagged with its TOS objective. The answer key stays hidden until you open it.">
-    <div class="stat-row">
-      <span class="chip"><b>{portfolio.subject}</b> · <b>{portfolio.gradeLevel}</b></span>
-      <span class="chip"><b>{items.length}</b> items · <b>50</b> points</span>
-      <span class="chip"><b>5</b> types of test</span>
+<PortfolioLayout title="Mock Exam" current="mock-exam" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'Mock Exam' }]}>
+  <PageHead eyebrow="h. Mock Exam · Final draft" tone="terracotta" title="Mock" accent="Exam" lead="The term examination for Science 4: 40 items, 50 points, built from the Table of Specifications.">
+    <div class="tags">
+      <span class="badge badge-EX">EX · Examination</span>
+      <span class="chip">Objectives <span>{tos.rows.map((r, i) => <>{i > 0 && ', '}<a href={href(`tap/#${tapAnchor(r.objectiveId)}`)}>{objNo(r.objectiveId)}</a></>)}</span></span>
       <a class="chip" href={href('tos/')}>Blueprint <b>TOS-01 →</b></a>
     </div>
   </PageHead>
 
-  <ul class="jump" aria-label="On this page">
-    <li><a href="#document">Full exam document</a></li>
-    <li><a href="#questions">Questions by test</a></li>
-    <li><a href="#answer-key">Answer key</a></li>
-    <li><a href="#reflection">Reflection</a></li>
-  </ul>
-
-  <h2 id="document">Full exam document</h2>
-  <p class="prose">The complete approved exam as given to learners. It opens right here; no download needed.</p>
   <PdfViewer id={exam.appendixId} />
 
-  <h2 id="questions">Questions by test</h2>
-  <p class="prose note">Transcribed unchanged from the final draft. Each item shows the TOS objective and band it was written for; select the tag to see that row of the TOS.</p>
-  <div class="panel">
-    <div class="exam-head">
-      {exam.heading.map((h, i) => <p class={i === 1 ? 't' : 'note'}>{h}</p>)}
-    </div>
-    <p><strong>General Directions:</strong> {exam.generalDirections}</p>
-    {exam.sections.map((s) => (
-      <section aria-labelledby={`sec-${s.id}`}>
-        <h3 id={`sec-${s.id}`}>{s.title}</h3>
-        <p class="prose"><strong>Directions:</strong> {s.directions}</p>
-        {s.items.map((it) => {
-          const info = tosInfoFor(it.n);
-          return (
-            <>
-              {it.before && <Fragment set:html={it.before} />}
-              <div class="exam-item" id={itemAnchor(it.n)}>
-                <p style="margin:0"><strong>{it.n}.</strong> <Fragment set:html={it.stem} /></p>
-                {it.choices && <ol>{it.choices.map((c) => <li set:html={c} />)}</ol>}
-                <div class="item-meta">
-                  {info ? (
-                    <>
-                      <a class="badge badge-EX" href={href(`tos/#${tosRowAnchor(info.row.objectiveId)}`)}>Objective {objNo(info.row.objectiveId)}</a>
-                      <span class={`badge badge-${info.part.band}`}>{info.part.band}</span>
-                    </>
-                  ) : <span class="pending">Not allocated in TOS</span>}
-                </div>
-              </div>
-            </>
-          );
-        })}
-        {s.after && <Fragment set:html={s.after} />}
-      </section>
-    ))}
-    <p class="note" style="text-align:center;margin:18px 0 0">— END OF EXAM —</p>
-  </div>
-
   <details class="key" id="answer-key">
-    <summary>Answer key and scoring guide (for the instructor; select to open)</summary>
-    <PdfViewer id={exam.keyAppendixId} height="75vh" lazy />
-    <div class="table-wrap">
-      <table>
-        <caption>ME-01 answer key, item by item</caption>
-        <thead><tr><th scope="col" class="num">Item</th><th scope="col">Answer</th><th scope="col">TOS objective</th></tr></thead>
-        <tbody>
-          {items.map((it) => {
-            const info = tosInfoFor(it.n);
-            const ans = it.choices && /^[A-D]$/.test(it.answer) ? `${it.answer}. ${it.choices[letters.indexOf(it.answer)]}` : it.answer;
-            return (
-              <tr>
-                <th scope="row" class="num"><a href={`#${itemAnchor(it.n)}`}>{it.n}</a></th>
-                <td set:html={ans} />
-                <td>{info ? `Objective ${objNo(info.row.objectiveId)} · ${info.part.band}` : ''}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-    <ul class="prose">{exam.keyNotes.map((n) => <li>{n}</li>)}</ul>
+    <summary>Answer key and scoring guide (select to open)</summary>
+    <PdfViewer id={exam.keyAppendixId} height="75vh" />
   </details>
 
-  <Reflection k="reflections/tos-exam" heading="Reflection: TOS and mock exam alignment" />
-  <p class="note">Coverage and cognitive balance are explained on the <a href={href('tos/#explanation')}>TOS page</a>.</p>
-
-  <h2 id="output">Complete output</h2>
-  <ul>
-    <li><FileLink id={exam.appendixId} /></li>
-    <li><FileLink id={exam.keyAppendixId} /></li>
-  </ul>
+  <Reflection k="reflections/tos-exam" heading="Reflection: from first draft to final" />
 </PortfolioLayout>

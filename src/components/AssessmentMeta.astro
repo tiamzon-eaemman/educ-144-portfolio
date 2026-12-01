@@ -9,8 +9,10 @@ const { entry: e } = Astro.props;
 const comps = [...new Set(e.objectiveIds.map((id) => objectiveById(id)?.competencyId).filter(Boolean))].map((cid) => competencyById(cid!));
 ---
 <dl class="meta-grid">
-  <div><dt>Type</dt><dd>{typeLabel[e.type]}</dd></div>
+  <div><dt>Type</dt><dd>{e.format ?? typeLabel[e.type]}</dd></div>
+  {e.totalPoints != null && <div><dt>Total score</dt><dd>{e.totalPoints} points</dd></div>}
   <div><dt>Competency</dt><dd>
+    {comps.length === 0 && <span class="pending">Pending: competency</span>}
     {comps.map((c, i) => <>{i > 0 && '; '}<Val v={c?.code ? `${c.code}${c.text ? ' — ' + c.text : ''}` : null} label={`${c?.id} code & wording`} /></>)}
   </dd></div>
   <div><dt>Week</dt><dd><Val v={e.week} label="week" /></dd></div>
