@@ -128,7 +128,7 @@ export interface Entry {
   /** Exit tickets only: tailored decision table. */
   decisions?: DecisionRow[] | null;
   /** The entry's own learning outcome, as worded on the material (shown first on the page). */
-  outcome?: string;
+  outcome?: string | string[];
   /** Online quizzes: public link to the live form. */
   formUrl?: string;
   /** Short label for the format, e.g. "Online quiz (Google Form)". */

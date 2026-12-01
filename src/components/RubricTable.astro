@@ -13,7 +13,7 @@ const computed = r ? r.criteria.reduce((s, c) => s + max * (c.weight ?? 1), 0) :
         <thead>
           <tr>
             <th scope="col">Criterion</th>
-            {r.levels.map((l) => <th scope="col">{l.label} <span class="note">({l.points} pt{l.points === 1 ? '' : 's'})</span></th>)}
+            {r.levels.map((l) => <th scope="col">{`${l.points} – ${l.label}`}</th>)}
             <th scope="col" class="num">Weight</th>
             <th scope="col" class="num">Max</th>
           </tr>

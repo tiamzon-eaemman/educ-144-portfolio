@@ -1,6 +1,7 @@
 import type { Entry, EntryType } from './types';
 import { exitTickets } from './exitTickets';
 import { assignments } from './assignments';
+import { performanceTasks } from './performanceTasks';
 
 /**
  * Assessment entries (quizzes, assignments, exercises, exit tickets, performance tasks).
@@ -58,24 +59,9 @@ export const entries: Entry[] = [
     week: null,
     appendixIds: ['APP-EXR-01', 'APP-EXR-01-KEY'],
   },
-  {
-    id: 'PT-01',
-    title: 'Performance Task 1',
-    type: 'performance',
-    // TOS worksheet Part 3 routes Objectives 1, 2, 4 and 7 to Product/Performance Tasks.
-    objectiveIds: ['OBJ-01', 'OBJ-02', 'OBJ-04', 'OBJ-07'],
-    cognitiveLevels: null,
-    status: 'summative',
-    route: 'PT',
-    week: null,
-    appendixIds: ['APP-PT-01', 'APP-PT-01-RUBRIC'],
-    // Replace with the approved analytic rubric (see README → "Adding the rubric").
-    rubric: null,
-    placeholder: true,
-  },
 ];
 
-entries.push(...assignments, ...exitTickets);
+entries.push(...assignments, ...exitTickets, ...performanceTasks);
 
 export const entryById = (id: string) => entries.find((e) => e.id === id);
 export const entriesOfType = (...types: EntryType[]) => entries.filter((e) => types.includes(e.type));

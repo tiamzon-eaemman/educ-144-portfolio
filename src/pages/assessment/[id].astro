@@ -15,7 +15,7 @@ import { entries, slug, typeSection } from '../../data/entries';
 import { appendixById } from '../../data/appendix';
 import { tapAnchor } from '../../data/tap';
 import { componentNames } from '../../data/policy';
-import { href } from '../../lib/site';
+import { href, fileHref } from '../../lib/site';
 import { hasWriting } from '../../lib/writing';
 import type { Entry } from '../../data/types';
 
@@ -27,8 +27,11 @@ const { entry: e } = Astro.props;
 const k = `entries/${slug(e.id)}`;
 const sec = typeSection[e.type];
 const files = e.appendixIds.map((id) => appendixById(id)).filter(Boolean) as NonNullable<ReturnType<typeof appendixById>>[];
-const outputs = files.filter((a) => a.type !== 'Answer Key');
+const outputs = files.filter((a) => a.type !== 'Answer Key' && a.type !== 'Analytic Rubric');
 const keys = files.filter((a) => a.type === 'Answer Key');
+const rubricFile = files.find((a) => a.type === 'Analytic Rubric' && a.path);
+const outcomes = Array.isArray(e.outcome) ? e.outcome : e.outcome ? [e.outcome] : [];
+const isPT = e.type === 'performance';
 const objNo = (id: string) => Number(id.replace('OBJ-', ''));
 ---
 <PortfolioLayout
@@ -40,7 +43,10 @@ const objNo = (id: string) => Number(id.replace('OBJ-', ''));
   <div class="entry-head">
     <div class="eyebrow">{e.id}{e.format && ` · ${e.format}`}</div>
     <h1>{e.title}</h1>
-    {e.outcome && <p class="entry-outcome"><span>Learning outcome</span> {e.outcome}</p>}
+    {outcomes.length === 1 && <p class="entry-outcome"><span>Learning outcome</span> {outcomes[0]}</p>}
+    {outcomes.length > 1 && (
+      <div class="entry-outcome"><span>Learning outcomes</span><ul>{outcomes.map((o) => <li>{o}</li>)}</ul></div>
+    )}
     <div class="tags">
       {e.status === 'formative'
         ? <span class="badge badge-ungraded">Formative · Ungraded</span>
@@ -69,12 +75,18 @@ const objNo = (id: string) => Number(id.replace('OBJ-', ''));
   {outputs.filter((a) => !a.path).map((a) => <p class="pending-block">{a.title}: file not yet supplied.</p>)}
   {hasWriting(`${k}/material`) && <Writing k={`${k}/material`} label="material" />}
 
-  {e.rubric && (<><h2 id="rubric">Analytic rubric</h2><RubricTable rubric={e.rubric} /></>)}
+  {e.rubric && (
+    <>
+      <h2 id="rubric">Analytic rubric</h2>
+      <RubricTable rubric={e.rubric} />
+      {rubricFile && <p class="note"><a href={fileHref(rubricFile.path!)} target="_blank" rel="noopener">Open the rubric as a PDF</a> (with the common scoring instructions) · <a href={fileHref(rubricFile.path!)} download>Download</a></p>}
+    </>
+  )}
   {e.decisions && e.decisions.length > 0 && (<><h2 id="decisions">What I will do with the results</h2><DecisionTable rows={e.decisions} id={e.id} /></>)}
 
   {(keys.length > 0 || hasWriting(`${k}/key`)) && (
     <details class="key" id="key">
-      <summary>Answer key / scoring guide (select to open)</summary>
+      <summary>{isPT ? "Teacher's notes (select to open)" : 'Answer key / scoring guide (select to open)'}</summary>
       {hasWriting(`${k}/key`) && <Writing k={`${k}/key`} label="answer key" />}
       {keys.filter((a) => a.path).map((a) => <PdfViewer id={a.id} height="70vh" />)}
     </details>
