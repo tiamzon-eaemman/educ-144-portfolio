@@ -32,7 +32,7 @@ const keys = files.filter((a) => a.type === 'Answer Key');
 const rubricFile = files.find((a) => a.type === 'Analytic Rubric' && a.path);
 const outcomes = Array.isArray(e.outcome) ? e.outcome : e.outcome ? [e.outcome] : [];
 const isPT = e.type === 'performance';
-const objNo = (id: string) => Number(id.replace('OBJ-', ''));
+const objNo = (id: string) => id.replace('OBJ-', '').replace(/^0(?=\d)/, '');
 ---
 <PortfolioLayout
   title={`${e.id}: ${e.title}`}
@@ -55,6 +55,7 @@ const objNo = (id: string) => Number(id.replace('OBJ-', ''));
       {e.objectiveIds.length > 0
         ? <span class="chip">Objectives <span>{e.objectiveIds.map((o, i) => <>{i > 0 && ', '}<a href={href(`tap/#${tapAnchor(o)}`)}>{objNo(o)}</a></>)}</span></span>
         : <span class="pending">Pending: objective</span>}
+      {e.cognitiveLevels && <span class="chip">Cognitive level <b>{e.cognitiveLevels}</b></span>}
       {e.placeholder && <span class="badge badge-ph">Placeholder</span>}
     </div>
   </div>

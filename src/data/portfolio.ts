@@ -18,9 +18,9 @@ export const portfolio: Portfolio = {
   // Exact group label from DO 015, s. 2026, Table 9 (Science is in this group).
   weightGroup:
     'English, Filipino, Mathematics, Science, Araling Panlipunan (AP), Good Manners and Right Conduct (GMRC) / Values Education (VE)',
-  schoolYear: null,
-  // As written in the approved TOS and mock exam. See CONTENT_GAPS.md: "quarter" vs the three-term calendar.
-  term: 'Fourth Quarter – Earth and Space',
-  termDates: null,
-  curriculumSource: '2023 MATATAG Science Curriculum Guide, Grade 4, Fourth Quarter – Earth and Space (as cited in the final TOS)',
+  schoolYear: '2026–2027',
+  // From the author's Term Assessment Plan (DO 009, s. 2026 three-term calendar).
+  term: 'Third Term, SY 2026–2027',
+  termDates: 'January 4 – April 8, 2027',
+  curriculumSource: '2023 MATATAG Science Curriculum Guide, Grade 4; Grade 4 Science Three-Term Budget of Work (BOW), 2026',
 };

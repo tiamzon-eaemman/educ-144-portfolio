@@ -94,6 +94,39 @@ export const exitTickets: Entry[] = [
       { evidence: "Below 50% of the class at “Got it”", action: "Reteach", next: "reread the class source together, build the food chain diagram on the board, and have pupils add one more benefit of the Sun as a class." },
     ],
   },
+  {
+    id: 'ET-09', title: "Water as a Basic Need", type: 'exit-ticket', format: 'Exit ticket · 3–5 minutes',
+    outcome: "I can explain why plants and animals need water.",
+    objectiveIds: ['OBJ-W1'], cognitiveLevels: "Understanding (LOTS)", status: 'formative', week: "4", estimatedTime: '3–5 minutes',
+    appendixIds: ['APP-ET-09', 'APP-ET-09-NOTES'],
+    decisions: [
+      { evidence: "About 80% or more of the class at “Got it”", action: "Move on", next: "start preparing the seedlings for the soil and plant growth investigation." },
+      { evidence: "About 50% to 79% of the class at “Got it”", action: "Regroup", next: "a small-group card match of plants and animals with the right water-care actions, with pupils explaining each match aloud." },
+      { evidence: "Below 50% of the class at “Got it”", action: "Reteach", next: "compare photos of a healthy plant and a wilted plant as a class, talk about what water does inside living things, then give a new ticket. (Never leave a real plant or animal without water just to demonstrate.)" },
+    ],
+  },
+  {
+    id: 'ET-10', title: "Energy Causes Change", type: 'exit-ticket', format: 'Exit ticket · 3–5 minutes',
+    outcome: "I can identify light, sound and heat energy in everyday changes.",
+    objectiveIds: ['OBJ-E1'], cognitiveLevels: "Understanding (LOTS)", status: 'formative', week: "1", estimatedTime: '3–5 minutes',
+    appendixIds: ['APP-ET-10', 'APP-ET-10-NOTES'],
+    decisions: [
+      { evidence: "About 80% or more of the class at “Got it”", action: "Move on", next: "proceed to sources and uses of energy." },
+      { evidence: "About 50% to 79% of the class at “Got it”", action: "Regroup", next: "a small-group card sort that pairs each energy situation with the kind of energy and the change it causes." },
+      { evidence: "Below 50% of the class at “Got it”", action: "Reteach", next: "short demonstrations with a flashlight, a drum and a cup of warm water handled by the teacher, followed by a new ticket with different examples." },
+    ],
+  },
+  {
+    id: 'ET-11', title: "Energy Around Us", type: 'exit-ticket', format: 'Exit ticket · 3–5 minutes',
+    outcome: "I can name sources of light, sound and heat energy and say how people use them.",
+    objectiveIds: ['OBJ-E2'], cognitiveLevels: "Applying (LOTS)", status: 'formative', week: "2", estimatedTime: '3–5 minutes',
+    appendixIds: ['APP-ET-11', 'APP-ET-11-NOTES'],
+    decisions: [
+      { evidence: "About 80% or more of the class at “Got it”", action: "Move on", next: "proceed to AS-05 and then to soils." },
+      { evidence: "About 50% to 79% of the class at “Got it”", action: "Regroup", next: "pairs sort pictures of familiar objects into light, sound and heat, and say one use for each." },
+      { evidence: "Below 50% of the class at “Got it”", action: "Reteach", next: "a short guided walk around the classroom and school grounds, with the teacher modelling one source-and-use pair before pupils try a new ticket." },
+    ],
+  },
 ];
 
 export const exitTicketFiles: AppendixFile[] = [
@@ -113,4 +146,10 @@ export const exitTicketFiles: AppendixFile[] = [
   { id: 'APP-ET-07-NOTES', entryIds: ['ET-07'], title: "Exit Ticket 7: teacher’s notes and answer key", type: 'Answer Key', path: 'documents/ET-07_teacher-notes.pdf', version: 'Final' },
   { id: 'APP-ET-08', entryIds: ['ET-08'], title: "Exit Ticket 8: Why the Sun Matters to Living Things (pupil handout)", type: 'Exit Ticket', path: 'documents/ET-08_handout.pdf', version: 'Final' },
   { id: 'APP-ET-08-NOTES', entryIds: ['ET-08'], title: "Exit Ticket 8: teacher’s notes and answer key", type: 'Answer Key', path: 'documents/ET-08_teacher-notes.pdf', version: 'Final' },
+  { id: 'APP-ET-09', entryIds: ['ET-09'], title: "Exit Ticket 9: Water as a Basic Need (pupil handout)", type: 'Exit Ticket', path: 'documents/ET-09_handout.pdf', version: 'Final' },
+  { id: 'APP-ET-09-NOTES', entryIds: ['ET-09'], title: "Exit Ticket 9: teacher’s notes and answer key", type: 'Answer Key', path: 'documents/ET-09_teacher-notes.pdf', version: 'Final' },
+  { id: 'APP-ET-10', entryIds: ['ET-10'], title: "Exit Ticket 10: Energy Causes Change (pupil handout)", type: 'Exit Ticket', path: 'documents/ET-10_handout.pdf', version: 'Final' },
+  { id: 'APP-ET-10-NOTES', entryIds: ['ET-10'], title: "Exit Ticket 10: teacher’s notes and answer key", type: 'Answer Key', path: 'documents/ET-10_teacher-notes.pdf', version: 'Final' },
+  { id: 'APP-ET-11', entryIds: ['ET-11'], title: "Exit Ticket 11: Energy Around Us (pupil handout)", type: 'Exit Ticket', path: 'documents/ET-11_handout.pdf', version: 'Final' },
+  { id: 'APP-ET-11-NOTES', entryIds: ['ET-11'], title: "Exit Ticket 11: teacher’s notes and answer key", type: 'Answer Key', path: 'documents/ET-11_teacher-notes.pdf', version: 'Final' },
 ];

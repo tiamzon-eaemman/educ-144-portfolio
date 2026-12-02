@@ -449,6 +449,26 @@ details.key { margin: 28px 0; background: #fff; border: 1px solid var(--line); b
 details.key summary { cursor: pointer; font-weight: 600; color: var(--charcoal); }
 details.key[open] summary { margin-bottom: 14px; }
 
+/* TAP page rendered from the author's document */
+.tap-doc .prose { max-width: none; }
+.tap-doc .prose > p, .tap-doc .prose > ul { max-width: 82ch; }
+.tap-doc hr { display: none; }
+.tap-doc h2 { margin-top: 48px; }
+.tap-doc table {
+  width: 100%; margin: 6px 0 22px; background: #fff; border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); overflow: hidden;
+}
+@media (max-width: 900px) {
+  /* small screens: let wide tables scroll sideways inside their own box */
+  .tap-doc table { display: block; overflow-x: auto; }
+}
+.tap-doc table td, .tap-doc table th { overflow-wrap: break-word; hyphens: manual; }
+.tap-doc table td:first-child { min-width: 92px; }
+.tap-doc thead th { white-space: normal; }
+.tap-doc a { font-weight: 500; }
+.tap-doc :target, .tap-doc span[id]:target { scroll-margin-top: calc(var(--nav-h) + 20px); }
+.tap-doc tr:has(span[id]:target) { background: rgba(129, 178, 154, 0.16); box-shadow: inset 4px 0 0 var(--sage); }
+
 /* Simple entry list (category pages) */
 .entry-list { display: grid; gap: 12px; max-width: 900px; }
 .entry-row {

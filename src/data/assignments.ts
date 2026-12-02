@@ -21,6 +21,18 @@ export const assignments: Entry[] = [
     objectiveIds: ['OBJ-08'], cognitiveLevels: null, status: 'summative', route: 'WW', week: null,
     appendixIds: ['APP-AS-03', 'APP-AS-03-NOTES'],
   },
+  {
+    id: 'AS-04', title: "Water for Living Things", type: 'assignment', format: "Written work · 15 minutes", totalPoints: 10,
+    outcome: "I can explain why water is important to plants and animals and how we can help meet their need for water.",
+    objectiveIds: ['OBJ-W1'], cognitiveLevels: "Understanding (LOTS)", status: 'summative', route: 'WW', week: "4",
+    appendixIds: ['APP-AS-04', 'APP-AS-04-NOTES'],
+  },
+  {
+    id: 'AS-05', title: "Energy in My Surroundings", type: 'assignment', format: "Written work · 15–20 minutes", totalPoints: 10,
+    outcome: "I can record sources of light, sound and heat energy that I observe and explain how people use them.",
+    objectiveIds: ['OBJ-E2'], cognitiveLevels: "Applying (LOTS)", status: 'summative', route: 'WW', week: "2",
+    appendixIds: ['APP-AS-05', 'APP-AS-05-NOTES'],
+  },
 ];
 
 export const assignmentFiles: AppendixFile[] = [
@@ -30,4 +42,8 @@ export const assignmentFiles: AppendixFile[] = [
   { id: 'APP-AS-02-NOTES', entryIds: ['AS-02'], title: "Assignment 2: teacher’s notes and scoring guide", type: 'Answer Key', path: 'documents/AS-02_teacher-notes.pdf', version: 'Final' },
   { id: 'APP-AS-03', entryIds: ['AS-03'], title: "Assignment 3: The Importance of the Sun to Living Things (pupil worksheet)", type: 'Assignment', path: 'documents/AS-03_handout.pdf', version: 'Final' },
   { id: 'APP-AS-03-NOTES', entryIds: ['AS-03'], title: "Assignment 3: teacher’s notes and scoring guide", type: 'Answer Key', path: 'documents/AS-03_teacher-notes.pdf', version: 'Final' },
+  { id: 'APP-AS-04', entryIds: ['AS-04'], title: "Assignment 4: Water for Living Things (pupil worksheet)", type: 'Assignment', path: 'documents/AS-04_handout.pdf', version: 'Final' },
+  { id: 'APP-AS-04-NOTES', entryIds: ['AS-04'], title: "Assignment 4: teacher’s notes and scoring guide", type: 'Answer Key', path: 'documents/AS-04_teacher-notes.pdf', version: 'Final' },
+  { id: 'APP-AS-05', entryIds: ['AS-05'], title: "Assignment 5: Energy in My Surroundings (pupil worksheet)", type: 'Assignment', path: 'documents/AS-05_handout.pdf', version: 'Final' },
+  { id: 'APP-AS-05-NOTES', entryIds: ['AS-05'], title: "Assignment 5: teacher’s notes and scoring guide", type: 'Answer Key', path: 'documents/AS-05_teacher-notes.pdf', version: 'Final' },
 ];

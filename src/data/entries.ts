@@ -50,12 +50,11 @@ export const entries: Entry[] = [
     type: 'exercise',
     format: 'Paper exercise worksheet',
     totalPoints: 20,
-    // Graded Written Work (confirmed by the author). Items → objectives:
+    // Ungraded practice (author's Term Assessment Plan, Section 2). Items → objectives:
     // Part I A (1–5) → OBJ-03 · Part I B (6–10) → OBJ-09 · Problems 1–2 (weather log) → OBJ-05 · Problem 3 (shadow lengths) → OBJ-10
     objectiveIds: ['OBJ-03', 'OBJ-05', 'OBJ-09', 'OBJ-10'],
     cognitiveLevels: null,
-    status: 'summative',
-    route: 'WW',
+    status: 'formative',
     week: null,
     appendixIds: ['APP-EXR-01', 'APP-EXR-01-KEY'],
   },

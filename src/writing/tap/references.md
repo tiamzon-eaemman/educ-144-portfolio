@@ -1,0 +1,5 @@
+- Department of Education. (2023). *MATATAG curriculum: Science, Grades 4 and 7*. https://www.deped.gov.ph/wp-content/uploads/MATATAG-Science-CG-Grade-4-and-7.pdf
+- Department of Education. (2026, April 8). *Grade 4 Science: Three-term budget of work for learning competencies*. https://ceap.org.ph/wp-content/uploads/2026/05/G4-Science.pdf
+- Department of Education. (2026, April 16). *DepEd Order No. 009, s. 2026: Guidelines on the implementation of the three-term school calendar in basic education*.
+- Department of Education. (2026, June 4). *DepEd Order No. 015, s. 2026: Revised guidelines on classroom assessment, grading system, and awards and recognition for the K to 12 Basic Education Program*. https://www.deped.gov.ph/wp-content/uploads/DO_s2026_015r.pdf
+- Tiamzon, E. A. E. B., III. (2026). *Table of specifications, final draft* (Assignment 2); *Mock examination and answer key, final draft*.
