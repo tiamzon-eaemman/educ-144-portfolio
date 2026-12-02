@@ -124,11 +124,13 @@ const formula = sourceById('do015-p5');
   </ul>
 
   <h2 id="reflection">Reflection on the plan</h2>
-  <Writing k="reflections/tap" label="TAP reflection" prompts={[
-    'How the plan matches each assessment to its outcome.',
-    'How the plan covers different cognitive levels across the term.',
-    'What you revised, or would revise, after the feedback you actually received.',
-  ]} />
+  <div class="panel">
+    <Writing k="reflections/tap" label="TAP reflection" prompts={[
+      'How the plan matches each assessment to its outcome.',
+      'How the plan covers different cognitive levels across the term.',
+      'What you revised, or would revise, after the feedback you actually received.',
+    ]} />
+  </div>
 
   <script>
     const bar = document.querySelector<HTMLElement>('[data-filters]');

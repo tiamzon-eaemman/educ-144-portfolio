@@ -1,0 +1,5 @@
+I believe that meaningful learning happens when students are given opportunities to actively participate, explore their surroundings, and connect what they learn to their everyday experiences. Teaching should not be limited to delivering information. It should also guide students in developing their curiosity, understanding, and ability to think independently.
+
+For me, the role of a teacher is to facilitate learning and provide the necessary guidance, while students should take an active role in developing their own understanding. Through activities such as discussions, observations, and investigations, students can apply what they have learned and recognize its practical value.
+
+I also believe that assessment should support learning rather than simply measure academic performance. By providing appropriate feedback and varied assessment opportunities, teachers can better understand students' needs and help them improve. As a future educator, I aspire to create a learning environment that values curiosity, participation, fairness, and continuous growth.

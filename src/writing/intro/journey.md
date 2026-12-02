@@ -1,0 +1,3 @@
+Throughout my experience in EDUC 144, I have developed a deeper appreciation of the role of assessment in teaching and learning. Working on different assessment tools helped me realize that assessment involves more than preparing questions and assigning grades. It also allows teachers to understand how students learn, recognize their difficulties, and determine how instruction can be improved.
+
+Developing my Grade 4 Science assessment portfolio challenged me to consider the relationship between learning objectives, teaching activities, and assessment methods. As I continue to develop my understanding of teaching, I hope to become more intentional in designing assessments that are fair, meaningful, and responsive to students' learning needs.
