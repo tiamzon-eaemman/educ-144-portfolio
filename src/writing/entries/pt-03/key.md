@@ -1,9 +1,7 @@
-*TOS alignment: Objective 7 · Small-group setup; individual observation log and explanation*
+**Objective:** 7 (Analyzing, HOTS) · **Routing:** PT, Rule 2  
+**Performance standard addressed:** Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.  
+**Duration:** Three short supervised observations (about 10–15 minutes each) on one sunny school day in Weeks 10–11, plus 15 minutes to write the explanation  
+**Mode:** Small-group setup; each pupil keeps their own log and writes their own explanation  
+**Total:** 20 points
 
-**Preparation and verification**
-
-Choose a day and location where three safe shadow observations are feasible. Agree on the measurement method and reasonable tolerance before the activity. The shadow is usually shorter when the Sun is higher and longer when it is lower. A shadow points away from the light source. Actual compass directions and the exact shortest-shadow time vary with date and location; a midday shadow does not always point north in the Philippines. Do not require pupils' data to match a predetermined direction. If weather prevents observation, reschedule instead of requiring fabricated measurements. The full-credit explanation names Earth's rotation. If rotation is not part of your Science 4 lessons, give level 4 to a clear, evidence-based explanation that the Sun appears to move from east to west and the shadow always points away from it. A lamp-and-globe demonstration may support instruction, but use actual shadow-stick observations for this performance task as specified by the TOS.
-
-**Assessment rationale and routing**
-
-The TOS routes the original Objective 7 to PT under Rule 2 because pupils must take real shadow measurements at three points in a day. The task assesses Analyzing (HOTS) when they compare several measurements and infer the explanation behind the pattern. The narrower exam Objective 10 may assess knowledge of shadow patterns, but it does not replace actual performance.
+Choose a day and place where three safe observations are possible, and agree on how to measure before going out. A shadow is longer when the Sun is low and shorter when it is high, and it always points away from the Sun. The exact direction of the midday shadow depends on the date and location, and in the Philippines it does not always point north, so do not expect every pupil's data to match a set answer. If Earth's rotation is not part of your lessons, give level 4 to a clear, evidence-based explanation of the east-to-west movement. If clouds or rain prevent observation, reschedule instead of letting pupils guess their measurements.

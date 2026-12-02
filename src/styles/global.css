@@ -469,6 +469,9 @@ details.key[open] summary { margin-bottom: 14px; }
 .tap-doc :target, .tap-doc span[id]:target { scroll-margin-top: calc(var(--nav-h) + 20px); }
 .tap-doc tr:has(span[id]:target) { background: rgba(129, 178, 154, 0.16); box-shadow: inset 4px 0 0 var(--sage); }
 
+.task-intro thead { display: none; }
+.task-intro tbody td:first-child { width: 130px; }
+
 /* Simple entry list (category pages) */
 .entry-list { display: grid; gap: 12px; max-width: 900px; }
 .entry-row {

@@ -1,11 +1,7 @@
-*TOS alignment: Objective 4 · Small groups take turns at the weather station; each pupil reads the instruments, keeps an individual log and is scored individually*
+**Objective:** 4 (Applying, LOTS) · **Routing:** PT, Rule 1  
+**Performance standard addressed:** Learners use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area.  
+**Duration:** About 10–15 minutes per group at the weather station in Week 8, with one or two groups assessed each day while the rest of the class continues the lesson  
+**Mode:** Groups take turns at the station; each pupil reads the instruments, keeps their own log and is scored individually  
+**Total:** 20 points
 
-**Preparation and verification**
-
-Prepare the instruments before each group's turn and record your own reference reading at the same observation time. Because one teacher cannot observe a whole class using three instruments in a single period, schedule one or two groups per day across the week while the rest of the class continues the regular lesson or seatwork. Accept readings within ±1 °C for air temperature and ±1 mm for rainfall, and accept the reference wind direction or one neighbouring direction (for example, northeast when the reference is north). These are the same tolerances used in Exit Ticket 4. The rain gauge represents rainfall collected over a known interval, not instantaneous rain. In calm conditions, a stationary vane may retain its previous direction; do not treat that as a current wind direction. Give pupils fair access to all three instruments and reschedule if weather is unsafe. A picture-based worksheet can support practice, but does not replace the observed instrument-use performance.
-
-For scoring the weather log, count an incorrect or missing value, unit, or direction as one error for the affected weather-characteristic entry. Do not count multiple errors in one entry as multiple measurement errors. Evaluate the actual demonstration separately from the quality of recording.
-
-**Assessment rationale and routing**
-
-The TOS routes Objective 4 to PT using Rule 1 because the condition requires real measurement instruments. The task assesses Applying (LOTS) as pupils perform a previously taught procedure, read instrument values, and record them. A short written examination can test instrument knowledge, but observing pupils use the instruments provides stronger evidence of this specific learning outcome.
+Set up the instruments before each group's turn and take your own reference reading at the same time. One teacher cannot watch a whole class use three instruments in one period, so spread the groups over the week. The weather report on the bulletin board gives the task its audience, and its prediction gives pupils practice for Objective 5. The report gets written feedback but is not scored, because Objective 4 is about measuring and recording. For **Recording accuracy**, count a wrong or missing value, unit or direction as one error for that entry. Accept readings within ±1 °C and ±1 mm, and accept the reference wind direction or one neighboring direction (for example, northeast when the reference is north). These match the tolerances in Exit Ticket 4. A wind vane that is not moving may still point in the last wind's direction, so check for wind before accepting a direction. If the weather is unsafe, move the group to the next day.

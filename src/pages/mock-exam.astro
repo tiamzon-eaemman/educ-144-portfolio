@@ -16,6 +16,7 @@ const objNo = (id: string) => Number(id.replace('OBJ-', ''));
       <a class="chip" href={href('tos/')}>Blueprint <b>TOS-01 →</b></a>
     </div>
   </PageHead>
+  <p class="entry-outcome"><span>Learning outcome</span> I can write a term examination that follows its table of specifications item for item and measures both lower- and higher-order thinking.</p>
 
   <PdfViewer id={exam.appendixId} />
 
@@ -24,5 +25,5 @@ const objNo = (id: string) => Number(id.replace('OBJ-', ''));
     <PdfViewer id={exam.keyAppendixId} height="75vh" />
   </details>
 
-  <Reflection k="reflections/tos-exam" heading="Reflection: from first draft to final" />
+  <Reflection k="reflections/mock-exam" heading="Reflection: from first draft to final" />
 </PortfolioLayout>

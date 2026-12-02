@@ -71,6 +71,13 @@ const objNo = (id: string) => id.replace('OBJ-', '').replace(/^0(?=\d)/, '');
     </div>
   )}
 
+  {hasWriting(`${k}/task`) && (
+    <>
+      <h2 id="task">The task</h2>
+      <div class="tap-doc task-intro"><Writing k={`${k}/task`} label="task" /></div>
+    </>
+  )}
+
   <h2 id="output">Complete output</h2>
   {outputs.filter((a) => a.path).map((a) => <PdfViewer id={a.id} />)}
   {outputs.filter((a) => !a.path).map((a) => <p class="pending-block">{a.title}: file not yet supplied.</p>)}

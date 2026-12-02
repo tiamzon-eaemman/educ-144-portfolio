@@ -19,6 +19,7 @@ export const entries: Entry[] = [
   {
     id: 'Q-01',
     title: 'Online Quiz (Google Form)',
+    outcome: "I can identify soil types, weather characteristics and the instruments that measure them, and the Sun's effects, and choose safe actions in hot weather.",
     type: 'quiz',
     format: 'Online quiz · Google Form',
     totalPoints: 10,
@@ -34,6 +35,7 @@ export const entries: Entry[] = [
   {
     id: 'Q-02',
     title: 'Quiz Sheet',
+    outcome: "I can recall key terms about soils, weather and the Sun, and explain how a shadow changes during the day.",
     type: 'quiz',
     format: 'Paper quiz sheet',
     totalPoints: 15,
@@ -47,6 +49,7 @@ export const entries: Entry[] = [
   {
     id: 'EXR-01',
     title: 'Exercise Worksheet',
+    outcome: "I can classify weather situations and soil types, and interpret simple weather and shadow data.",
     type: 'exercise',
     format: 'Paper exercise worksheet',
     totalPoints: 20,
