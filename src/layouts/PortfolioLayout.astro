@@ -11,8 +11,7 @@ import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import { portfolio } from '../data/portfolio';
 import { sections } from '../data/nav';
-import { href, isDev } from '../lib/site';
-import { runChecks } from '../lib/checks';
+import { href } from '../lib/site';
 
 interface Crumb { label: string; href?: string }
 interface Props {
@@ -24,8 +23,6 @@ interface Props {
   description?: string;
 }
 const { title, current, crumbs, backToTap, description } = Astro.props;
-const issues = runChecks();
-const isDraft = issues.length > 0;
 const tapHref = typeof backToTap === 'string' ? href(`tap/#${backToTap}`) : href('tap/');
 const showName = portfolio.showStudentName && portfolio.studentName;
 const footerKeys = ['home', 'tap', 'quizzes', 'assignments', 'exit-tickets', 'performance', 'tos', 'mock-exam', 'appendix', 'ai-use'];
@@ -37,19 +34,12 @@ const footerKeys = ['home', 'tap', 'quizzes', 'assignments', 'exit-tickets', 'pe
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · {portfolio.title}</title>
     {description && <meta name="description" content={description} />}
-    {isDraft && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {isDraft && (
-      <div class="draft-banner" role="status">
-        <strong>Draft:</strong> this portfolio still has content marked “Pending” and is not ready to submit.
-        {isDev && <> <a href={href('checks/')}>Open the content checklist ({issues.length} items) →</a></>}
-      </div>
-    )}
     <Header current={current} />
     <main id="main" tabindex="-1" class="fade-in">
       {crumbs && (
