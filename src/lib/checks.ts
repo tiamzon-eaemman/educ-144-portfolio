@@ -158,7 +158,6 @@ export function runChecks(): Issue[] {
     if (!hasWriting(k)) add('Student writing', 'gap', `src/writing/${k}.md not yet supplied.`);
 
   // AI note
-  if (!aiUse.courseRule) add('AI Use Note', 'gap', 'Course AI Use Level 2 rule text not yet supplied.');
   for (const r of aiUse.rows) if (!r.value) add('AI Use Note', 'gap', `“${r.field}” must be completed by the student.`);
 
   return out;

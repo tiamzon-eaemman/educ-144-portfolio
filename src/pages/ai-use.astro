@@ -1,7 +1,6 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import Val from '../components/Val.astro';
-import FileLink from '../components/FileLink.astro';
 import PageHead from '../components/PageHead.astro';
 import { aiUse } from '../data/aiUse';
 import { sources, DO015_URL, DO009_URL } from '../data/policy';
@@ -11,19 +10,15 @@ import { href } from '../lib/site';
 <PortfolioLayout title="AI Use Note & References" current="ai-use" backToTap crumbs={[{ label: 'Home', href: href() }, { label: 'TAP', href: href('tap/') }, { label: 'AI Use Note' }]}>
   <PageHead eyebrow="Transparency · AI Use Level 2" title="AI Use" accent="Note" lead="This course allows AI Use Level 2. Below is an honest account of where AI was used in this portfolio and what I did myself." />
 
-  <h2 id="rule">Course rule</h2>
-  <div class="prose"><Val v={aiUse.courseRule} label="course AI Use Level 2 rule text" /></div>
-
   <h2 id="disclosure">Disclosure</h2>
   <div class="table-wrap">
     <table>
-      <caption>AI use disclosure</caption>
+      <caption>AI use disclosure (AI Use Level 2)</caption>
       <tbody>
         {aiUse.rows.map((r) => <tr><th scope="row">{r.field}</th><td><Val v={r.value} label="to be completed by the student" /></td></tr>)}
       </tbody>
     </table>
   </div>
-  <p><FileLink id="APP-AI-01" /></p>
 
   <h2 id="references">References</h2>
   <h3>Policy</h3>
