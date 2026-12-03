@@ -7,8 +7,8 @@ import type { Portfolio } from './types';
  */
 export const portfolio: Portfolio = {
   title: 'Assessment Portfolio',
-  studentName: null,
-  showStudentName: false,
+  studentName: 'Edgar Alan Emmanuel B. Tiamzon III',
+  showStudentName: true,
   // Confirmed by the author.
   course: 'EDUC 144',
   instructor: null,

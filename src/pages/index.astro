@@ -43,21 +43,10 @@ const contents = [
     </div>
 
     <div class="hero-art">
-      <div class="tilt-card">
-        <div class="tc-title">Term at a glance</div>
-        <div class="tc-sub">{competencies.length} competencies · Term 3</div>
-        <div class="tc-bars" role="list" aria-label="Summative component weights">
-          {bars.map((b) => (
-            <div class="tc-bar" role="listitem">
-              <b>{b.k}</b>
-              <span class="track"><span class="fill" style={`width:${b.pct ?? Math.round((b.count / total) * 100)}%;background:${b.color}`}></span></span>
-              <span class="num">{b.pct != null ? `${b.pct}%` : '—'}</span>
-            </div>
-          ))}
-        </div>
-        <p class="note" style="margin:18px 0 0">{w ? `Weights from DO 015, s. 2026, ${w.table}` : ''}</p>
+      <div class="tilt-card photo-card">
+        <img src={href('images/profile.webp')} alt="The author standing beside the Francisco O. Santos Hall sign at UP Los Baños" width="900" height="1200" loading="eager" />
       </div>
-      <div class="tc-note">Every assessment is one click away from the plan.</div>
+      <div class="tc-note">Created by: {portfolio.studentName}</div>
     </div>
   </section>
 
