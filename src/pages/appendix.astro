@@ -1,6 +1,5 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import Writing from '../components/Writing.astro';
 import Val from '../components/Val.astro';
 import PageHead from '../components/PageHead.astro';
 import { appendix, appendixAnchor } from '../data/appendix';
@@ -34,10 +33,4 @@ const objectivesFor = (entryIds: string[]) =>
       </tbody>
     </table>
   </div>
-
-  <h2 id="reflection">Reflection on the appendix</h2>
-  <Writing k="reflections/appendix" label="appendix reflection" prompts={[
-    'What these complete outputs show as evidence, and how they are organized.',
-    'Any versions you revised, and which version is final.',
-  ]} />
 </PortfolioLayout>
